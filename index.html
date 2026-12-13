@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f8">
+<meta name="color-scheme" content="light dark">
+<title>مساحتي</title>
+<style>
+/* ===== كل الألوان متغيرات. مفيش لون ثابت جوه أي مكوّن ===== */
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --text:#1d2a33; --accent:#3f7d7a; --accentText:#ffffff;
+  --muted:#5f6f78; --border:#dde4e8; --shadow:0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.04);
+  --r:14px; --pad:14px; --fscale:1; --tap:44px;
+  --font:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Droid Arabic Naskh",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  font-size:calc(15px * var(--fscale));line-height:1.7;-webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom,0px));overscroll-behavior-y:contain}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit;font-family:inherit}
+a{color:var(--accent)}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none !important}
+
+/* ===== الشريط العلوي ===== */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:8px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+.brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
+.brand b{font-size:1.02rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand span{font-size:.78rem;color:var(--muted)}
+.icon-btn{width:var(--tap);height:var(--tap);display:grid;place-items:center;background:transparent;
+  border:1px solid transparent;border-radius:calc(var(--r) - 4px);font-size:1.05rem;cursor:pointer}
+.icon-btn:active{background:color-mix(in srgb,var(--text) 8%,transparent)}
+
+/* ===== المحتوى ===== */
+main{max-width:680px;margin:0 auto;padding:12px 12px 8px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);
+  padding:var(--pad);box-shadow:var(--shadow)}
+.card+.card,.stack>*+*{margin-top:10px}
+.stack{display:block}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:16px 2px 8px}
+.sec h2{font-size:.95rem;font-weight:700}
+.sec .link{background:none;border:0;color:var(--accent);font-size:.85rem;min-height:var(--tap);cursor:pointer;padding:0 4px}
+.h1{font-size:1.22rem;font-weight:700;line-height:1.4}
+.h2{font-size:1rem;font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:.83rem}
+.tiny{font-size:.76rem}
+.center{text-align:center}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+.row.top{align-items:flex-start}
+.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid2>*,.grid3>*{min-width:0}
+.grid-sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.grid-sched .full{grid-column:1/-1}
+.wrap-any{overflow-wrap:anywhere}
+
+/* ===== أزرار ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--tap);
+  padding:0 16px;border-radius:calc(var(--r) - 4px);border:1px solid var(--border);
+  background:var(--card);color:var(--text);font-size:.92rem;cursor:pointer;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:var(--accentText);border-color:transparent;font-weight:600}
+.btn-ghost{background:transparent}
+.btn-danger{background:transparent;border-color:color-mix(in srgb,var(--danger,#c0392b) 45%,var(--border));color:var(--danger,#c0392b)}
+.btn-block{display:flex;width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-sm{min-height:38px;padding:0 12px;font-size:.85rem}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:99px;font-size:.76rem;
+  background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);white-space:nowrap}
+.pill.gray{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--muted)}
+
+/* ===== حقول ===== */
+.field{margin-bottom:10px}
+.field:last-child{margin-bottom:0}
+.label{display:block;font-size:.83rem;color:var(--muted);margin-bottom:5px}
+.input,.select,.textarea{width:100%;min-width:0;min-height:var(--tap);padding:10px 12px;border-radius:calc(var(--r) - 4px);
+  border:1px solid var(--border);background:color-mix(in srgb,var(--bg) 55%,var(--card));color:var(--text)}
+.textarea{min-height:88px;resize:vertical;line-height:1.6}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--accent)}
+.hintline{font-size:.78rem;color:var(--muted);margin-top:4px}
+.warnline{font-size:.8rem;color:var(--danger,#c0392b);margin-top:4px}
+
+/* ===== شرائط التقدم ===== */
+.bar{height:9px;border-radius:99px;background:color-mix(in srgb,var(--text) 10%,transparent);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .25s ease}
+.bar.soft>i{background:color-mix(in srgb,var(--accent) 70%,var(--text))}
+
+/* ===== قوائم ===== */
+.item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border-bottom:0}
+.item .grow{min-width:0}
+.item .t{font-size:.93rem;overflow-wrap:anywhere}
+.item .s{font-size:.78rem;color:var(--muted)}
+.chk{width:var(--tap);height:var(--tap);flex:0 0 var(--tap);display:grid;place-items:center;background:transparent;
+  border:0;cursor:pointer;border-radius:10px}
+.chk .box{width:24px;height:24px;border-radius:7px;border:2px solid color-mix(in srgb,var(--text) 30%,transparent);
+  display:grid;place-items:center;font-size:.85rem;color:var(--accentText)}
+.chk[aria-checked="true"] .box{background:var(--accent);border-color:var(--accent)}
+.done .t{text-decoration:line-through;color:var(--muted)}
+.x{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:transparent;border:0;
+  color:var(--muted);font-size:1.1rem;cursor:pointer;border-radius:10px}
+.x:active{background:color-mix(in srgb,var(--text) 8%,transparent)}
+
+/* ===== شرائح الأيام ===== */
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible}
+.chip{min-height:44px;padding:0 12px;border-radius:99px;border:1px solid var(--border);background:var(--card);
+  color:var(--muted);font-size:.85rem;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center}
+.chip.sel{background:var(--accent);color:var(--accentText);border-color:transparent}
+
+/* ===== التنقل السفلي ===== */
+.nav{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--border);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;
+  max-width:680px;margin:0 auto;padding:4px 6px}
+.nav-in::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;min-width:66px;height:58px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;background:transparent;border:0;color:var(--muted);font-size:.7rem;cursor:pointer;
+  border-radius:calc(var(--r) - 2px);padding:2px 6px}
+.nav button .ic{line-height:1;display:block;height:22px}
+.ico{display:block}
+.logo .ico{margin:0 auto}
+.nav button[aria-selected="true"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);font-weight:700}
+
+/* ===== بوابات القفل ===== */
+.gate{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px))}
+.gate-card{width:100%;max-width:430px;margin:0 auto}
+.gate .logo{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:1.6rem;
+  background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);margin-bottom:12px}
+
+/* ===== الثيم ===== */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.swatch{min-height:70px;border-radius:calc(var(--r) - 4px);border:2px solid var(--border);background:var(--card);
+  padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:5px;align-items:stretch;text-align:center}
+.swatch.sel{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
+.swatch .dots{display:flex;gap:3px;justify-content:center}
+.swatch .dot{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+.swatch .nm{font-size:.68rem;color:var(--muted);line-height:1.2}
+.seg{display:flex;border:1px solid var(--border);border-radius:calc(var(--r) - 4px);overflow:hidden}
+.seg button{flex:1;min-height:var(--tap);background:transparent;border:0;color:var(--muted);font-size:.85rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accentText);font-weight:600}
+input[type="color"]{width:100%;height:var(--tap);padding:2px;border:1px solid var(--border);
+  border-radius:calc(var(--r) - 4px);background:var(--card);cursor:pointer}
+details.block{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:0 var(--pad)}
+details.block>summary{min-height:var(--tap);display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;font-weight:600;font-size:.92rem;list-style:none}
+details.block>summary::-webkit-details-marker{display:none}
+details.block>summary::after{content:"▾";color:var(--muted);transition:transform .2s}
+details.block[open]>summary::after{transform:rotate(180deg)}
+details.block .body{padding-bottom:12px;font-size:.88rem}
+details.block .body ol,.body ul{padding-inline-start:18px;list-style:revert}
+details.block .body li{margin:4px 0}
+
+/* ===== توست ===== */
+.toast{position:fixed;inset-inline:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:60;
+  display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.toast b{background:var(--text);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:.85rem;
+  font-weight:500;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;max-width:100%}
+.toast.show b{opacity:1;transform:none}
+
+/* ===== بطاقات الحالة ===== */
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px}
+.stat .v{font-size:1.28rem;font-weight:700;line-height:1.2}
+.stat .k{font-size:.74rem;color:var(--muted)}
+.hl{background:color-mix(in srgb,var(--accent) 12%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border))}
+.locked{opacity:.75}
+.bigword{font-size:1.35rem;font-weight:700;letter-spacing:.5px}
+.phrase{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.phrase span{background:color-mix(in srgb,var(--accent) 12%,var(--card));border:1px solid var(--border);
+  border-radius:10px;padding:6px 12px;font-size:1.02rem;font-weight:700}
+.timer{font-variant-numeric:tabular-nums;font-size:3rem;font-weight:700;text-align:center;line-height:1.1;
+  letter-spacing:1px}
+.rev-q{font-size:1.05rem;font-weight:600;min-height:60px;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:10px;background:color-mix(in srgb,var(--bg) 60%,var(--card));border-radius:calc(var(--r) - 4px)}
+.rev-a{font-size:1rem;padding:10px;border-radius:calc(var(--r) - 4px);background:color-mix(in srgb,var(--accent) 10%,transparent);
+  border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--border))}
+.divider{height:1px;background:var(--border);margin:10px 0}
+.subjbar{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin:8px 0}
+.subjbar .nm{font-size:.85rem}
+.week7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:end;height:86px}
+.week7 .col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:4px;text-align:center}
+.week7 .col i{display:block;background:var(--accent);border-radius:5px 5px 0 0;min-height:3px;opacity:.85}
+.week7 .col em{font-size:.62rem;color:var(--muted);font-style:normal}
+.week7 .col b{font-size:.6rem;color:var(--muted);font-weight:400}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+@media (min-width:760px){ main{padding-top:16px} }
+</style>
+</head>
+<body>
+<div id="gate" class="gate" hidden></div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand"><b id="topTitle">مساحتي</b><span id="topSub"></span></div>
+      <button class="icon-btn" id="btnSettings" aria-label="الإعدادات" title="الإعدادات"><svg class="ico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.1"/><circle cx="9" cy="12" r="2.1"/><circle cx="17" cy="17" r="2.1"/></svg></button>
+      <button class="icon-btn" id="btnLock" aria-label="اقفل التطبيق" title="اقفل التطبيق"><svg class="ico" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></button>
+    </div>
+  </header>
+  <main id="views" tabindex="-1"></main>
+  <nav class="nav" aria-label="التنقل بين الصفحات">
+    <div class="nav-in" id="nav"></div>
+  </nav>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"><b></b></div>
+
+<script>
+/* ============================================================
+   قائمة الكلمات العربية لعبارة الاسترجاع (أكثر من 1000 كلمة)
+   كلمات بسيطة، كل واحدة كلمة واحدة، من غير تشكيل.
+   ============================================================ */
+const RAW_WORDS = `
+شمس قمر نجم سما برق رعد مطر سحاب ريح هواء نار ماء بحر نهر بحيرة موج رمل تراب حجر صخر جبل تلة وادي صحراء واحة غابة شجرة ورقة زهرة وردة عشب بذرة جذر فرع جذع ثمرة نبات طين رماد ضباب ثلج جليد برد حرارة برودة ظل ضوء ظلام فجر صباح ظهر عصر مغرب غروب ليل نهار محيط خليج شاطئ جزيرة كهف هضبة سهل غيمة بركان زلزال فيضان جدول ينبوع حصاة غبار عاصفة إعصار أمطار قوس
+أسد نمر فيل خيل حصان حمار بغل بقرة جاموس خروف ماعز كلب قط أرنب فأر قرد دب ذئب ثعلب غزال زرافة سنجاب قنفذ خفاش دجاجة ديك كتكوت بطة وزة حمامة عصفور غراب نسر صقر بوم كنغر بطريق تمساح ثعبان سلحفاة ضفدع سمكة قرش دلفين حوت نحلة نملة فراشة ذبابة بعوضة جرادة عنكبوت عقرب صرصور حشرة دودة خنفساء بلبل هدهد طاووس سردين تونة جمبري كابوريا أخطبوط عجل مهر جحش سمان زغلول صوص غوريلا ضبع فهد يمام كناري ببغاء سحلية حرباء خلد جرذ سنونو نقار
+خبز عيش أرز مكرونة شعرية فول طعمية عدس حمص فاصوليا بامية ملوكية كوسة بطاطس بطاطا طماطم خيار جزر بصل ثوم فلفل باذنجان لحم دجاج سمك بيض جبن لبن زبادي زبدة عسل سكر ملح زيت خل شاي قهوة عصير ليمون برتقال مانجو موز تفاح عنب بطيخ شمام فراولة توت خوخ مشمش كمثرى رمان جوافة بلح تين عناب كرز أفوكادو أناناس جوز لوز فستق كاجو بندق سمسم شوفان دقيق خميرة ملوخية سبانخ كرنب قرنبيط شلجم لفت فجل كرفس بقدونس كزبرة شبت نعناع ريحان زعتر كمون كركم قرفة حبهان قرنفل كنافة بسبوسة بسكويت كيك شوكولاتة حلاوة طحينة حلبة سحلب تمر عجوة زبيب مكسرات فشار مربى عسلية
+أحمر أزرق أخضر أصفر أبيض أسود رمادي بني برتقالي وردي بنفسجي تركواز سماوي ذهبي فضي نحاسي زيتوني كحلي بيج كريمي فحمي عنابي خمري ليموني فيروزي مرجاني أرجواني قرمزي نيلي حليبي شفاف أرجوان
+رأس شعر عين أذن أنف فم سن لسان شفة رقبة كتف ذراع كوع يد كف إصبع صدر بطن ظهر قلب رئة كبد معدة كلية أمعاء عظم عضلة جلد عرق دم ركبة ساق قدم كعب ظفر حاجب رمش وجنة جبهة ذقن معصم كاحل جنب صلب رحم شريان وريد مخ
+قميص بنطلون جاكيت معطف فستان جيبة حذاء صندل شراب قبعة طاقية وشاح قفاز حزام ربطة نظارة ساعة خاتم سلسلة حلق سوار حقيبة محفظة مريلة بدلة بلوزة تيشيرت شورت بيجامة عباية طرحة كاب كوفية عمامة جلباب فرو كنزة بلوفر بليزر كرافتة بندانة صدرية جوارب نعل رباط جاكيت
+بيت شقة غرفة صالة مطبخ حمام حجرة سرير مرتبة مخدة لحاف بطانية كرسي طاولة مكتب رف دولاب درج باب شباك سجادة ستارة لمبة مصباح مفتاح قفل مقبض سطل مكنسة فرشاة صابون شامبو منشفة مروحة مكيف تلفزيون ثلاجة غسالة بوتاجاز فرن ميكروويف غلاية كوباية طبق ملعقة شوكة سكينة صينية حلة طنجرة إبريق براد كنبة فوتيه ستاند مرآة شماعة سلة زبالة سلك قابس فيشة شطافة حنفية بلاعة سقف حيطة أرضية سطح سلم بلكونة جراج مدخل
+مطرقة مفك منشار كماشة زرادية مسمار برغي صامولة حبل شريط مسطرة مقص سكين إبرة خيط قلم رصاص ممحاة دفتر كراسة حاسبة منبه فانوس كشاف بطارية شاحن كابل عدسة ميزان مخرز صنفرة دهان دبوس مشبك لاصق بوصلة ساعة منشار
+مدرسة فصل سبورة طالب معلم كتاب واجب درس امتحان درجة نتيجة شهادة جدول شرح مراجعة ملخص بحث مكتبة قاموس صفحة سطر فقرة عنوان موضوع سؤال جواب معادلة مسألة تجربة مختبر كيمياء فيزياء أحياء جيولوجيا تاريخ جغرافيا رياضيات إنجليزي عربي فرنسي فلسفة منطق اقتصاد إحصاء هندسة جبر حساب تفاضل تكامل مثلث دائرة مربع مستطيل معين زاوية ضلع وتر نقطة خط مستقيم شكل حجم مساحة طول عرض ارتفاع عمق وزن كتلة كثافة سرعة تسارع قوة طاقة شغل ضغط كهرباء مغناطيس ذرة جزيء تفاعل حمض قاعدة كتيب ورقة قلم حبر
+مهندس طبيب ممرض صيدلي محامي قاضي شرطي نجار حداد سباك كهربائي ميكانيكي سائق طيار بحار جندي فلاح تاجر بائع خباز جزار حلاق خياط طباخ رسام كاتب شاعر صحفي مذيع مصور مبرمج محاسب مدير سكرتير عامل بواب حارس صياد راعي نحال جواهرجي سمكري بستاني نجار
+أب أم ابن بنت أخ أخت جد جدة عم عمة خال خالة زوج زوجة حفيد حفيدة صديق صديقة جار جارة طفل طفلة رجل امرأة شاب فتاة ولد أستاذ تلميذ ضيف ناس شخص جماعة فريق عائلة قريب غريب رفيق زميل شريك تلميذة طبيبة
+فرح حزن خوف أمل غضب حب كره قلق راحة تعب شوق حنين فخر خجل ملل حماس هدوء توتر رهبة شجاعة صبر كرم طمع حسد رحمة حكمة صدق أمانة ذكاء فضول إعجاب رضا سعادة حيرة ندم جرأة خمول نشاط سرور كسل طيبة قسوة
+كبير صغير طويل قصير عريض ضيق ثقيل خفيف سريع بطيء ساخن بارد جديد قديم قوي ضعيف سهل صعب جميل قبيح نظيف وسخ غني فقير سعيد حزين هادئ صاخب ذكي غبي نشيط كسول صادق كاذب شجاع خائف كريم بخيل حلو مر حامض مالح طازج فاسد ناعم خشن رطب جاف عميق ضحل قريب بعيد عال منخفض واسع مضيء مظلم واضح غامض مريح متعب مهم تافه خطير آمن غريب مألوف بسيط معقد دافئ لطيف وقح مؤدب جاد هزلي صبور عجول دقيق خفيف رشيق
+ذهب جاء رجع خرج دخل أكل شرب نام صحى جلس وقف مشى ركض قفز سبح طار سقط قام كتب قرأ سمع شاهد قال سأل جاوب فهم حفظ نسي فكر قرر بدأ خلص فتح قفل ضحك بكى لعب درس اشتغل تعب عمل صنع بنى هدم غسل طبخ نظف رتب ساعد سافر عاد انتظر قابل ودع صرخ همس شكر اعتذر وعد بحث وجد أخذ أعطى باع اشترى دفع حسب قاس ربح خسر حاول نجح فشل تعلم علم شرح ركب نزل صعد عبر قاد سحب دفع رفع خفض ضرب ربط حل طوى نشر لصق كنس مسح شحن فرغ صب سكب غطى كشف
+شارع طريق ميدان حي مدينة قرية بلد حديقة ملعب مسجد كنيسة سوق دكان مستشفى صيدلية جامعة معهد مطعم مقهى فندق محطة مطار ميناء جراج بنزينة مصنع مكتب بنك شركة محكمة قسم برج نفق كوبري متحف قصر قلعة سد بئر مزرعة حقل زقاق رصيف ساحة مبنى عمارة شارع
+سيارة أوتوبيس حافلة ميكروباص تاكسي قطار مترو ترام طيارة سفينة قارب فلوكة مركب دراجة موتوسيكل شاحنة نقل تروسيكل عربة حنطور لوري زورق يخت غواصة صاروخ
+سباق جري وثب مباراة هدف تدريب لاعب حكم بطولة كأس ميدالية تمرين سباحة جمباز مصارعة ملاكمة تنس شطرنج كاراتيه جودو رفع طائرة
+حاسوب لابتوب تابلت موبايل تليفون شاشة كيبورد ماوس طابعة سماعة كاميرا راوتر إنترنت شبكة موقع تطبيق ملف فولدر إيميل باسورد روبوت شريحة رسالة فيديو صورة
+واحد اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة مية ألف مليون نصف ثلث ربع دزينة زوج فردي مزدوج أول آخر وسط
+خريطة مفكرة زجاجة علبة شمعة صندوق شنطة محارة صدفة نافورة شلال بستان كرمة نخلة صبار لافندر ياسمين سوسن نرجس بلسم
+`;
+/* ============================================================
+   CONFIG — عدّل هنا بس. كل حاجة تحتها بتقرأ من هنا.
+   ============================================================ */
+const CONFIG = {
+  NAME: "فاطمة",
+  GRADE: "تانية بكالوريا",
+  WELCOME: "اهلا بيكي في مساحتك الشخصية المكان ده مخصص ليكي",
+  // رسائل بتتفتح في يوم معيّن. زوّد زي ما تحب بنفس الشكل:
+  //   { d: "2026-12-20", t: "مينفعش توقفي", b: "متنسيش انك بدأتي الرحلة وجربتي فيها كتير ذاكرتي شوية وراكمتي شوية بس المهم انك قدرتي تتغلبي على حاجات كتير يمكن انتي مش ملاحظة ده ولكن هتلاحظيه بعد فترة من الزمن. انتي دائما قدها" }
+  // أي رسالة تاريخها مش صحيح بتتخفي لوحدها.
+  MSGS: [
+    { d: "YYYY-MM-DD", t: "[عنوان]", b: "[نص]" }
+  ]
+};
+
+/* ==CORE_START== (الجزء ده منطق خالص، من غير أي حاجة في الشاشة — وبيتختبر لوحده) */
+
+/* ---------- تشفير وتحويل ---------- */
+const subtle = (typeof crypto !== 'undefined' && crypto.subtle) ? crypto.subtle : null;
+const PBKDF2_ITER = 310000;
+
+function b64(buf){
+  const u = new Uint8Array(buf); let s = '';
+  for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+  return btoa(s);
+}
+function unb64(str){
+  const bin = atob(str), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return u;
+}
+function randBytes(n){ const u = new Uint8Array(n); crypto.getRandomValues(u); return u; }
+
+/* رقم عشوائي من غير تحيّز (رفض القيم اللي فوق آخر مضاعف كامل) */
+function randIndex(n){
+  if (!n || n < 1) throw new Error('bad range');
+  const limit = 4294967296 - (4294967296 % n);
+  const buf = new Uint32Array(1);
+  let v;
+  do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= limit);
+  return v % n;
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = randIndex(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+async function deriveKey(secret, saltB64, iter){
+  const base = await subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveKey']);
+  return subtle.deriveKey(
+    { name: 'PBKDF2', salt: unb64(saltB64), iterations: iter || PBKDF2_ITER, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']
+  );
+}
+async function newDekRaw(){
+  const k = await subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  return new Uint8Array(await subtle.exportKey('raw', k));
+}
+async function aesKey(raw){ return subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']); }
+
+/* كل حفظ بياخد IV جديد. لو المفتاح غلط، فك التشفير بيفشل من غير أي hash مخزّن. */
+async function seal(key, bytes){
+  const iv = randBytes(12);
+  const ct = new Uint8Array(await subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes));
+  return { iv: b64(iv), ct: b64(ct) };
+}
+async function openSeal(key, rec){
+  return new Uint8Array(await subtle.decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, key, unb64(rec.ct)));
+}
+async function sealJSON(key, obj){ return seal(key, new TextEncoder().encode(JSON.stringify(obj))); }
+async function openJSON(key, rec){ return JSON.parse(new TextDecoder().decode(await openSeal(key, rec))); }
+
+/* ---------- عبارة الاسترجاع ---------- */
+const WORDS = Array.from(new Set(RAW_WORDS.split(/\s+/).filter(Boolean)));
+function normPhrase(s){
+  return String(s == null ? '' : s)
+    .replace(/[\u064B-\u0652\u0640]/g, '')   // تشكيل وتطويل
+    .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function makePhrase(n){
+  const picked = [];
+  const pool = WORDS.slice();
+  const count = n || 5;
+  for (let i = 0; i < count; i++) picked.push(pool.splice(randIndex(pool.length), 1)[0]);
+  return picked.join(' ');
+}
+function phraseOk(typed, phrase){ return normPhrase(typed) === normPhrase(phrase); }
+
+/* ---------- تواريخ محلية (مش UTC) ---------- */
+const pad2 = n => String(n).padStart(2, '0');
+function localDate(d){ d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function parseDate(s){ const p = String(s).split('-').map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1); }
+function isDate(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s)) && !isNaN(parseDate(s).getTime()); }
+function addDays(s, n){ const d = parseDate(s); d.setDate(d.getDate() + n); return localDate(d); }
+function dayDiff(a, b){
+  const x = parseDate(a); x.setHours(12, 0, 0, 0);
+  const y = parseDate(b); y.setHours(12, 0, 0, 0);
+  return Math.round((y - x) / 86400000);
+}
+/* الأسبوع من السبت للجمعة */
+function weekStart(s){ const d = parseDate(s || localDate()); const off = (d.getDay() + 1) % 7; d.setDate(d.getDate() - off); return localDate(d); }
+function weekEnd(s){ return addDays(weekStart(s), 6); }
+function monthKey(s){ return String(s || localDate()).slice(0, 7); }
+function nextMonthKey(key){
+  const y = Number(key.slice(0, 4)), m = Number(key.slice(5, 7));
+  const d = new Date(y, m, 1);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+}
+function daysInMonth(key){ const y = Number(key.slice(0, 4)), m = Number(key.slice(5, 7)); return new Date(y, m, 0).getDate(); }
+function isLastDaysOfMonth(s, n){
+  const d = parseDate(s), dim = daysInMonth(monthKey(s));
+  return (dim - d.getDate()) < n;
+}
+function weekdayName(s){
+  const names = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  return names[parseDate(s).getDay()];
+}
+function fmtDate(s){
+  try {
+    return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }).format(parseDate(s));
+  } catch (e) { return s; }
+}
+function fmtShort(s){
+  try { return new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'short' }).format(parseDate(s)); }
+  catch (e) { return s; }
+}
+function to12h(hm){
+  if (!/^\d{1,2}:\d{2}$/.test(String(hm))) return String(hm || '');
+  const p = String(hm).split(':'), h = Number(p[0]);
+  const ap = h < 12 ? 'ص' : 'م';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return h12 + ':' + p[1] + ' ' + ap;
+}
+function nowHM(d){ d = d || new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function hmToMin(hm){ const p = String(hm).split(':'); return Number(p[0]) * 60 + Number(p[1] || 0); }
+
+/* ---------- تكرار الأخطاء: 1 / 3 / 7 / 14 ---------- */
+const SRS_DAYS = [1, 3, 7, 14];
+function newCard(subject, question, answer, date){
+  return { id: uid(), subject: subject || 'عام', question: question || '', answer: answer || '',
+    level: 0, due: addDays(date || localDate(), SRS_DAYS[0]), mastered: false,
+    created: date || localDate(), reviews: 0, last: '' };
+}
+function answerCard(card, got, date){
+  const c = Object.assign({}, card), day = date || localDate();
+  c.reviews = (c.reviews || 0) + 1; c.last = day;
+  if (got) {
+    c.level = (c.level || 0) + 1;
+    if (c.level >= SRS_DAYS.length) { c.mastered = true; c.due = ''; }
+    else c.due = addDays(day, SRS_DAYS[c.level]);
+  } else { c.level = 0; c.due = addDays(day, 1); }
+  return c;
+}
+function dueCards(cards, date){
+  const day = date || localDate();
+  return (cards || []).filter(c => !c.mastered && c.due && dayDiff(day, c.due) <= 0);
+}
+
+/* ---------- ألوان ---------- */
+function hex2rgb(h){
+  h = String(h || '').replace('#', '');
+  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+  const n = parseInt(h, 16);
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+function rgb2hex(c){
+  const f = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+  return '#' + f(c.r) + f(c.g) + f(c.b);
+}
+function mix(a, b, t){ const x = hex2rgb(a), y = hex2rgb(b); return rgb2hex({ r: x.r + (y.r - x.r) * t, g: x.g + (y.g - x.g) * t, b: x.b + (y.b - x.b) * t }); }
+function lum(hex){
+  const c = hex2rgb(hex);
+  const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+}
+function contrast(a, b){ const l1 = lum(a), l2 = lum(b); const hi = Math.max(l1, l2), lo = Math.min(l1, l2); return (hi + 0.05) / (lo + 0.05); }
+function readableOn(bg){ return contrast(bg, '#ffffff') >= contrast(bg, '#111111') ? '#ffffff' : '#111111'; }
+function uid(){
+  const u = randBytes(9); let s = '';
+  for (let i = 0; i < u.length; i++) s += u[i].toString(16).padStart(2, '0');
+  return s;
+}
+/* ==CORE_END== */
+
+/* ---------- أدوات صغيرة في الشاشة ---------- */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function toast(msg){
+  const box = $('#toast'); if (!box) return;
+  $('b', box).textContent = msg;
+  box.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => box.classList.remove('show'), 2200);
+}
+function lsGet(k, def){
+  try { const v = localStorage.getItem(k); return v == null ? def : v; } catch (e) { return def; }
+}
+function lsSet(k, v){
+  try { localStorage.setItem(k, v); return true; }
+  catch (e) { toast('المتصفح رفض يخزّن. المساحة ممكن تكون مليانة.'); return false; }
+}
+function lsDel(k){ try { localStorage.removeItem(k); } catch (e) {} }
+function num(v, def){ const n = Number(v); return isFinite(n) ? n : def; }
+function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+function pct(a, b){ return b > 0 ? clamp(Math.round(a / b * 100), 0, 100) : 0; }
+
+/* ---------- البالِتات ---------- */
+const PALETTES = [
+  { id: 'calm',    name: 'هدوء',        l: ['#f4f6f8', '#ffffff', '#1d2a33', '#3f7d7a'], d: ['#0f1518', '#182226', '#e6eef0', '#67b3ae'] },
+  { id: 'sand',    name: 'رملي',        l: ['#faf6f0', '#ffffff', '#3a3229', '#a9743f'], d: ['#17130f', '#221c16', '#f0e8dd', '#d9a469'] },
+  { id: 'sea',     name: 'بحري',        l: ['#eef4f8', '#ffffff', '#16303d', '#1f6f8b'], d: ['#0b141a', '#132029', '#dceaf2', '#5fb3d4'] },
+  { id: 'forest',  name: 'غابة',        l: ['#f1f6f1', '#ffffff', '#1f2f22', '#3f7a4a'], d: ['#0e150f', '#16211a', '#e2eee4', '#7fc08d'] },
+  { id: 'lavender',name: 'لافندر',      l: ['#f6f3fa', '#ffffff', '#2c2438', '#6b4fa3'], d: ['#131018', '#1e1a26', '#ece6f5', '#b49ae0'] },
+  { id: 'rose',    name: 'وردي',        l: ['#fdf3f5', '#ffffff', '#3b2530', '#b04a6e'], d: ['#170f13', '#221820', '#f7e6ec', '#e88aa6'] },
+  { id: 'earth',   name: 'ترابي',       l: ['#f7f2ec', '#ffffff', '#33291f', '#8a5a3b'], d: ['#16110d', '#211a14', '#eee2d6', '#c8946a'] },
+  { id: 'night',   name: 'ليلي',        l: ['#eceef6', '#ffffff', '#1a2033', '#3b4fa8'], d: ['#080b14', '#101725', '#dfe4f4', '#8fa2e8'] },
+  { id: 'mint',    name: 'نعناعي',      l: ['#f0faf6', '#ffffff', '#17322b', '#2e8f74'], d: ['#08130f', '#101f1a', '#dff4ec', '#6cc9a9'] },
+  { id: 'sky',     name: 'سماوي',       l: ['#eff6fd', '#ffffff', '#1a2c3d', '#2f74c0'], d: ['#0a1119', '#121c28', '#e2edf9', '#74aee6'] },
+  { id: 'amber',   name: 'كركم',        l: ['#fdf8ec', '#ffffff', '#3a3018', '#b1832a'], d: ['#15120a', '#1f1a10', '#f6eed6', '#e0bb63'] },
+  { id: 'charcoal',name: 'فحمي',        l: ['#f2f3f5', '#ffffff', '#22262b', '#4a5158'], d: ['#0d0f11', '#16191c', '#e7eaed', '#9aa3ab'] },
+  { id: 'olive',   name: 'زيتوني',      l: ['#f5f6ec', '#ffffff', '#2b3020', '#66742e'], d: ['#12140c', '#1b1f13', '#e8ecd8', '#a8b968'] },
+  { id: 'coral',   name: 'مرجاني',      l: ['#fff4f1', '#ffffff', '#3d2620', '#c2553a'], d: ['#170e0b', '#22160f', '#f9e6df', '#ef8f6e'] },
+  { id: 'milk',    name: 'حليبي',       l: ['#fbfaf7', '#ffffff', '#2e2b26', '#7a6a52'], d: ['#121110', '#1c1a17', '#efebe3', '#c0ab8c'] },
+  { id: 'ink',     name: 'حبري',        l: ['#eef1f6', '#ffffff', '#101a2b', '#1b3a6b'], d: ['#070a10', '#0f1622', '#dde5f2', '#6f9bd6'] },
+  { id: 'desert',  name: 'صحراوي',      l: ['#fbf5ea', '#ffffff', '#3a2e1e', '#b07b3a'], d: ['#15110a', '#20190f', '#f5e9d4', '#d8a866'] },
+  { id: 'aqua',    name: 'مائي',        l: ['#eefafb', '#ffffff', '#12303a', '#17808c'], d: ['#061214', '#0d1d21', '#dcf2f5', '#4fc3cf'] },
+  { id: 'stone',   name: 'حجري',        l: ['#f4f3f1', '#ffffff', '#2b2a27', '#6f6a60'], d: ['#111110', '#1a1917', '#e9e7e3', '#a9a294'] },
+  { id: 'berry',   name: 'توتي',        l: ['#f9f0f8', '#ffffff', '#35202f', '#8c3a76'], d: ['#150d12', '#201520', '#f2e2ef', '#cf83bb'] },
+  { id: 'wheat',   name: 'قمحي',        l: ['#fbf7ee', '#ffffff', '#352f22', '#9c7c34'], d: ['#14120c', '#1e1a12', '#f2ecd9', '#cdb167'] },
+  { id: 'violet',  name: 'أرجواني',     l: ['#f5f1fb', '#ffffff', '#291f3b', '#5b3fa8'], d: ['#100c18', '#191426', '#eae2f7', '#a58ce0'] },
+  { id: 'mono',    name: 'رصاصي',       l: ['#f7f7f7', '#ffffff', '#1a1a1a', '#4d4d4d'], d: ['#0a0a0a', '#151515', '#ededed', '#b3b3b3'] },
+  { id: 'contrast',name: 'تباين عالي',  l: ['#ffffff', '#ffffff', '#000000', '#0000cc'], d: ['#000000', '#0a0a0a', '#ffffff', '#ffd400'] },
+  { id: 'pastel',  name: 'باستيل',      l: ['#fbf7fd', '#ffffff', '#33293a', '#a273b8'], d: ['#14101a', '#1e1824', '#efe6f5', '#c9a6dc'] },
+  { id: 'coffee',  name: 'قهوة',        l: ['#f6f1ea', '#fffdfa', '#302620', '#8a5a35'], d: ['#120e0b', '#1c1713', '#ece0d4', '#c08c5c'] },
+  { id: 'vivid',   name: 'فاقع',        l: ['#fffdf0', '#ffffff', '#2a1a00', '#d13b00'], d: ['#140b00', '#1e1200', '#fff3d9', '#ff7a3d'] }
+];
+const FONTS = [
+  { id: 'system', name: 'خط النظام',   v: 'system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif' },
+  { id: 'naskh',  name: 'نسخ',         v: '"Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif' },
+  { id: 'plain',  name: 'بسيط عريض',   v: 'Tahoma,"Segoe UI",Arial,sans-serif' },
+  { id: 'soft',   name: 'مريح',        v: '"Segoe UI",Cairo,"Droid Arabic Kufi",system-ui,sans-serif' }
+];
+const SIZES = [0.9, 1, 1.12, 1.26];
+const RADII = [8, 14, 20, 26];
+
+const THEME_DEFAULT = { palette: 'calm', mode: 'auto', accent: '', font: 'system', size: 1, radius: 1, density: 'cozy', onboarded: false, customs: [] };
+let TH = Object.assign({}, THEME_DEFAULT);
+
+function loadTheme(){
+  try {
+    const raw = lsGet(THEME_KEY, '');
+    if (raw) TH = Object.assign({}, THEME_DEFAULT, JSON.parse(raw));
+  } catch (e) { TH = Object.assign({}, THEME_DEFAULT); }
+  if (!Array.isArray(TH.customs)) TH.customs = [];
+}
+function saveTheme(){
+  try { lsSet(THEME_KEY, JSON.stringify(TH)); } catch (e) {}
+}
+function isDark(){
+  return TH.mode === 'dark' || (TH.mode === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function paletteById(id){
+  if (id === '__custom') return TH.customs.find(p => p.id === '__custom') || null;
+  return PALETTES.find(p => p.id === id) || PALETTES[0];
+}
+function effectivePalette(){
+  const p = paletteById(TH.palette);
+  if (!p) return PALETTES[0];
+  if (p.id === '__custom') {
+    const base = isDark() ? p.d : p.l;
+    return { id: '__custom', name: p.name || 'مخصص', l: p.l, d: p.d, _base: base };
+  }
+  return p;
+}
+function applyTheme(){
+  const p = effectivePalette();
+  const c = p._base || (isDark() ? p.d : p.l);
+  const bg = c[0], card = c[1], text = c[2];
+  let accent = TH.accent || c[3];
+  const accentText = readableOn(accent);
+  const root = document.documentElement.style;
+  root.setProperty('--bg', bg);
+  root.setProperty('--card', card);
+  root.setProperty('--text', text);
+  root.setProperty('--accent', accent);
+  root.setProperty('--accentText', accentText);
+  root.setProperty('--muted', mix(text, bg, 0.36));
+  root.setProperty('--border', mix(text, bg, 0.84));
+  root.setProperty('--danger', isDark() ? '#ff9d8f' : '#b3261e');
+  const f = FONTS.find(x => x.id === TH.font) || FONTS[0];
+  root.setProperty('--font', f.v);
+  root.setProperty('--fscale', SIZES[clamp(TH.size, 0, 3)]);
+  root.setProperty('--r', RADII[clamp(TH.radius, 0, 3)] + 'px');
+  root.setProperty('--pad', TH.density === 'compact' ? '10px' : '14px');
+  root.setProperty('--shadow', isDark() ? '0 1px 2px rgba(0,0,0,.4),0 10px 24px rgba(0,0,0,.25)' : '0 1px 2px rgba(0,0,0,.05),0 10px 24px rgba(0,0,0,.04)');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', bg);
+  /* خلي عناصر المتصفح الأصلية (اختيار الوقت/التاريخ، السكرول) تتبع نفس الوضع */
+  document.documentElement.style.colorScheme = isDark() ? 'dark' : 'light';
+}
+/* ============================================================
+   الحالة والتخزين
+   ============================================================ */
+const VAULT_KEY = 'study_vault';
+const THEME_KEY = 'study_theme';
+const ATTEMPT_KEY = 'study_lock_attempts';
+const AUTOLOCK_MS = 5 * 60 * 1000;
+
+let D = null;         // البيانات المفكوكة (في الذاكرة بس)
+let DEK = null;       // مفتاح البيانات (في الذاكرة بس)
+let VM = null;        // بيانات الخزنة (الملح والأغلفة)
+let saveTimer = 0;
+let WIPING = false;   /* بعد التصفير بنمنع أي حفظ يكتب الخزنة تاني */
+
+const DAYS = [
+  { k: 'sat', n: 'السبت' }, { k: 'sun', n: 'الأحد' }, { k: 'mon', n: 'الاثنين' },
+  { k: 'tue', n: 'الثلاثاء' }, { k: 'wed', n: 'الأربعاء' }, { k: 'thu', n: 'الخميس' }, { k: 'fri', n: 'الجمعة' }
+];
+function dayKeyOf(d){ return DAYS[(d.getDay() + 1) % 7].k; }
+function dayNameOf(k){ const x = DAYS.find(d => d.k === k); return x ? x.n : ''; }
+const DAY_SHORT = { sat: 'س', sun: 'ح', mon: 'ن', tue: 'ث', wed: 'ر', thu: 'خ', fri: 'ج' };
+function dayShort(dateStr){ return DAY_SHORT[dayKeyOf(parseDate(dateStr))] || ''; }
+
+const DEFAULT_SCHEDULE = {
+  sat: [['05:45', '06:30', 'استيقاظ وتجهيز'], ['06:30', '07:00', 'مواصلات'], ['07:00', '13:00', 'درس الإنجليزي'], ['13:00', '13:30', 'العودة'], ['13:30', '15:30', 'غداء وراحة'], ['16:00', '17:30', 'مراجعة الإنجليزي'], ['17:30', '18:00', 'راحة'], ['18:00', '18:45', 'مراجعة أسبوعية']],
+  sun: [['07:30', '08:00', 'استيقاظ وفطار'], ['08:00', '09:30', 'مذاكرة مادة متراكمة (1)'], ['09:30', '09:45', 'راحة'], ['09:45', '11:15', 'مذاكرة مادة متراكمة (2)'], ['11:15', '12:30', 'راحة وتجهيز'], ['12:30', '13:00', 'مواصلات'], ['13:00', '15:30', 'درس التاريخ'], ['15:30', '16:00', 'العودة'], ['16:00', '17:00', 'راحة'], ['17:00', '17:45', 'مراجعة التاريخ'], ['19:00', '20:30', 'مذاكرة مادة متراكمة (3)']],
+  mon: [['07:00', '14:00', 'المدرسة'], ['14:00', '15:00', 'غداء وراحة'], ['15:00', '15:30', 'مواصلات'], ['15:30', '17:30', 'درس العربي'], ['17:30', '18:00', 'العودة'], ['18:00', '19:00', 'راحة وعشاء'], ['19:00', '20:00', 'مراجعة العربي'], ['20:15', '21:00', 'واجبات خفيفة']],
+  tue: [['07:00', '14:00', 'المدرسة'], ['14:00', '15:30', 'غداء وراحة'], ['15:30', '17:00', 'مذاكرة مادة متراكمة (4)'], ['17:00', '17:30', 'راحة'], ['17:30', '19:00', 'مذاكرة مادة متراكمة (5)'], ['19:00', '19:30', 'راحة'], ['19:30', '20:15', 'واجبات المدرسة']],
+  wed: [['07:00', '14:00', 'المدرسة'], ['14:00', '15:30', 'غداء وراحة'], ['15:30', '17:00', 'مذاكرة مادة متراكمة (6)'], ['17:00', '17:30', 'راحة'], ['17:30', '19:00', 'حل تدريبات وأسئلة'], ['19:00', '19:30', 'راحة'], ['19:30', '20:15', 'مراجعة المنهج الجديد']],
+  thu: [['07:00', '14:00', 'المدرسة'], ['14:00', '15:00', 'غداء وراحة'], ['15:00', '17:30', 'استكمال التراكمات'], ['17:30', '18:00', 'راحة'], ['18:00', '19:00', 'مذاكرة مادة متراكمة'], ['19:00', '19:30', 'راحة'], ['19:30', '20:15', 'اختبار أسبوعي']],
+  fri: [['07:00', '14:00', 'المدرسة'], ['14:00', '14:45', 'غداء وراحة'], ['14:45', '15:30', 'تجهيز'], ['15:30', '16:00', 'مواصلات'], ['16:00', '18:00', 'درس الفيزياء'], ['18:00', '18:30', 'العودة'], ['18:30', '19:30', 'راحة وعشاء'], ['19:30', '20:30', 'مراجعة الفيزياء'], ['20:45', '21:15', 'حل أسئلة بسيطة']]
+};
+function scheduleFromDefault(){
+  const out = {};
+  DAYS.forEach(d => { out[d.k] = DEFAULT_SCHEDULE[d.k].map(b => ({ f: b[0], t: b[1], n: b[2] })); });
+  return out;
+}
+function blankData(){
+  return {
+    v: 1,
+    tasks: [], goals: { weekly: {}, monthly: {} }, reviews: [],
+    schedule: null, studyLog: [], mistakes: [], notes: [], habits: [], exams: [],
+    seen: [], pomo: { focus: 25, break: 5, done: 0, sound: true },
+    welcomeOff: false, createdAt: localDate()
+  };
+}
+function migrate(d){
+  const b = blankData();
+  if (!d || typeof d !== 'object') return b;
+  Object.keys(b).forEach(k => { if (d[k] === undefined || d[k] === null) d[k] = b[k]; });
+  ['tasks', 'reviews', 'studyLog', 'mistakes', 'notes', 'habits', 'exams', 'seen'].forEach(k => { if (!Array.isArray(d[k])) d[k] = []; });
+  if (!d.goals || typeof d.goals !== 'object') d.goals = { weekly: {}, monthly: {} };
+  if (!d.goals.weekly) d.goals.weekly = {};
+  if (!d.goals.monthly) d.goals.monthly = {};
+  if (!d.pomo || typeof d.pomo !== 'object') d.pomo = b.pomo;
+  d.pomo.focus = num(d.pomo.focus, 25) || 25;
+  d.pomo.break = num(d.pomo.break, 5) || 5;
+  if (typeof d.pomo.sound !== 'boolean') d.pomo.sound = true;
+  return d;
+}
+
+/* ---------- الخزنة ---------- */
+function readVault(){
+  try { const raw = lsGet(VAULT_KEY, ''); return raw ? JSON.parse(raw) : null; }
+  catch (e) { return null; }
+}
+function writeVault(v){ return lsSet(VAULT_KEY, JSON.stringify(v)); }
+
+async function createVault(pw, hint){
+  const dek = await newDekRaw();
+  const phrase = makePhrase(5);
+  const v = {
+    v: 1, iter: PBKDF2_ITER,
+    saltPw: b64(randBytes(16)), saltPh: b64(randBytes(16)),
+    hint: String(hint || '').slice(0, 120),
+    createdAt: new Date().toISOString()
+  };
+  const kp = await deriveKey(pw, v.saltPw, v.iter);
+  const kph = await deriveKey(normPhrase(phrase), v.saltPh, v.iter);
+  v.wrapPw = await seal(kp, dek);
+  v.wrapPh = await seal(kph, dek);
+  const data = blankData();
+  v.data = await sealJSON(await aesKey(dek), data);
+  if (!writeVault(v)) throw new Error('STORAGE');
+  DEK = dek; VM = v; D = data;
+  return phrase;
+}
+async function unlockVault(pw){
+  const v = readVault();
+  if (!v) throw new Error('NO_VAULT');
+  const k = await deriveKey(pw, v.saltPw, v.iter);
+  let dek;
+  try { dek = await openSeal(k, v.wrapPw); }
+  catch (e) { throw new Error('WRONG'); }
+  const key = await aesKey(dek);
+  D = migrate(await openJSON(key, v.data));
+  DEK = dek; VM = v;
+  return true;
+}
+async function unlockVaultWithPhrase(phrase){
+  const v = readVault();
+  if (!v) throw new Error('NO_VAULT');
+  const k = await deriveKey(normPhrase(phrase), v.saltPh, v.iter);
+  let dek;
+  try { dek = await openSeal(k, v.wrapPh); }
+  catch (e) { throw new Error('WRONG_PHRASE'); }
+  const key = await aesKey(dek);
+  D = migrate(await openJSON(key, v.data));
+  DEK = dek; VM = v;
+  return true;
+}
+async function verifyPassword(pw){
+  const v = readVault();
+  const k = await deriveKey(pw, v.saltPw, v.iter);
+  await openSeal(k, v.wrapPw);
+  return true;
+}
+/* تغيير كلمة السر بيعيد لفّ نفس المفتاح بس — البيانات نفسها مش بتتفك وتتقفل. */
+async function setPassword(newPw){
+  const v0 = readVault();
+  const kp = await deriveKey(newPw, v0.saltPw, v0.iter);
+  const wrap = await seal(kp, DEK);
+  const v = readVault();               /* قراءة طازة بعد الـawait عشان أي حفظ حصل في النص يفضل */
+  v.wrapPw = wrap;
+  v.iter = v.iter || PBKDF2_ITER;
+  if (!writeVault(v)) throw new Error('STORAGE');
+  VM = v;
+}
+/* عبارة جديدة: ملح جديد + غلاف جديد. العبارة القديمة بتتوقف عن الشغل. */
+async function setNewPhrase(){
+  const v0 = readVault();
+  const phrase = makePhrase(5);
+  const saltPh = b64(randBytes(16));
+  const kph = await deriveKey(normPhrase(phrase), saltPh, v0.iter);
+  const wrap = await seal(kph, DEK);
+  const v = readVault();               /* قراءة طازة بعد الـawait */
+  v.saltPh = saltPh;
+  v.wrapPh = wrap;
+  if (!writeVault(v)) throw new Error('STORAGE');
+  VM = v;
+  return phrase;
+}
+async function saveNow(){
+  /* بنمسك المفتاح والبيانات قبل أي await، عشان لو القفل حصل في النص الحفظ يكمّل صح */
+  const dek = DEK, data = D;
+  if (!dek || !data || WIPING) return;
+  try {
+    const sealed = await sealJSON(await aesKey(dek), data);
+    if (WIPING) return;              /* اتمسح في النص؟ منكتبش تاني */
+    const v = readVault() || VM || {};   /* بنقرأ الخزنة بعد التشفير عشان منكتبش فوق تغيير كلمة السر/العبارة */
+    v.data = sealed;
+    writeVault(v);
+  } catch (e) { toast('مشكلة في الحفظ: ' + (e && e.message ? e.message : '')); }
+}
+/* تصفير كامل: بنقفل الحفظ الأول وبعدها بنمسح كل مفاتيح التطبيق */
+function wipeAll(){
+  WIPING = true;
+  clearTimeout(saveTimer);
+  DEK = null; D = null;
+  lsDel(VAULT_KEY); lsDel(ATTEMPT_KEY); lsDel(THEME_KEY);
+  try { location.reload(); } catch (e) {}
+}
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 300);
+}
+function lockNow(){
+  saveNow();
+  DEK = null; D = null;
+  POMO.running = false;
+  G.step = 'lock'; G.err = ''; G.pw = '';
+  $('#app').hidden = true;
+  $('#gate').hidden = false;
+  renderGate();
+}
+
+/* ---------- تأخير المحاولات ---------- */
+function getAttempts(){
+  try { return JSON.parse(lsGet(ATTEMPT_KEY, '{}')) || {}; } catch (e) { return {}; }
+}
+function setAttempts(o){ lsSet(ATTEMPT_KEY, JSON.stringify(o)); }
+/* التأخير ده راحة وتهدئة بس، مش حماية حقيقية: أي حد عنده الجهاز يقدر يعدّل localStorage
+   أو يفتح الملف من متصفح تاني. الحماية الحقيقية هي التشفير نفسه (AES-GCM + PBKDF2). */
+function lockDelay(fails){ return fails >= 5 ? 30000 * Math.pow(2, fails - 5) : 0; }
+function remainingLock(a){
+  const until = num(a.until, 0);
+  return Math.max(0, Math.ceil((until - Date.now()) / 1000));
+}
+function noteFail(){
+  const a = getAttempts();
+  a.fails = num(a.fails, 0) + 1;
+  const d = lockDelay(a.fails);
+  if (d > 0) a.until = Date.now() + d;
+  setAttempts(a);
+  return a;
+}
+function clearFails(){ setAttempts({ fails: 0, until: 0 }); }
+
+/* ---------- البوابة ---------- */
+let G = { step: 'welcome', pw: '', pw2: '', hint: '', phrase: '', typed: '', err: '', busy: false, resetStep: 0, newPw: '', mode: 'setup' };
+const hasVault = () => !!readVault();
+
+function gateCard(inner){ return '<div class="gate-card">' + inner + '</div>'; }
+
+function renderGate(){
+  const g = $('#gate');
+  if (!subtle) {
+    g.innerHTML = gateCard(
+      '<div class="logo">' + ico('warn',26) + '</div>' + '<h1 class="h1">المتصفح ده مش بيدعم التشفير</h1>' +
+      '<div class="card stack" style="margin-top:12px"><p class="small">التطبيق محتاج Web Crypto (crypto.subtle) عشان يشفّر بياناتك. المتصفح اللي فاتح بيه الملف مش بيوفّرها، وده بيحصل لو الملف اتفتح من مكان غير آمن.</p>' +
+      '<p class="small muted">جرّب تفتح الملف من تطبيق Files بكروم، أو من رابط https. مش هينفع نخزّن بياناتك من غير تشفير حقيقي، ومش هنستخدم تخزين ضعيف بداله.</p></div>'
+    );
+    return;
+  }
+  if (G.step === 'welcome') g.innerHTML = gateWelcome();
+  else if (G.step === 'setpw') g.innerHTML = gateSetPw();
+  else if (G.step === 'phrase') g.innerHTML = gatePhrase();
+  else if (G.step === 'theme') g.innerHTML = gateTheme();
+  else if (G.step === 'lock') g.innerHTML = gateLock();
+  else if (G.step === 'recover') g.innerHTML = gateRecover();
+  else if (G.step === 'newphrase') g.innerHTML = gateNewPhrase();
+  else g.innerHTML = gateLock();
+  if (G.step === 'lock') startLockTick();
+}
+
+function gateWelcome(){
+  return gateCard(
+    '<div class="logo">' + ico('book',26) + '</div>' +
+    '<h1 class="h1">' + esc(CONFIG.WELCOME) + '</h1>' +
+    '<p class="muted small" style="margin-top:6px">مساحة للمذاكرة والمهام والأهداف، وكل حاجة فيها متشفّرة على جهازك.</p>' +
+    '<div class="card stack" style="margin-top:14px">' +
+      '<p class="small">قبل ما نبدأ، هتختار كلمة سر. كل بياناتك بتتخزن مشفّرة بمفتاح مش بيتحفظ في أي مكان، فمفيش حد يقدر يفتحها من غير كلمة السر أو عبارة الاسترجاع.</p>' +
+      '<button class="btn btn-primary btn-block" data-act="gate-start">يلا نبدأ</button>' +
+    '</div>'
+  );
+}
+
+function gateSetPw(){
+  return gateCard(
+    '<div class="logo">' + ico('key',26) + '</div>' + '<h1 class="h1">اختار كلمة سر</h1>' +
+    '<p class="muted small" style="margin-top:4px">6 حروف على الأقل. خليها حاجة تفتكرها.</p>' +
+    '<div class="card stack" style="margin-top:14px">' +
+      '<div class="field"><label class="label" for="pw1">كلمة السر</label>' +
+        '<input class="input" id="pw1" type="password" autocomplete="new-password" value="' + esc(G.pw) + '"></div>' +
+      '<div class="field"><label class="label" for="pw2">تأكيد كلمة السر</label>' +
+        '<input class="input" id="pw2" type="password" autocomplete="new-password" value="' + esc(G.pw2) + '"></div>' +
+      '<div class="field"><label class="label" for="pwh">تلميح (اختياري)</label>' +
+        '<input class="input" id="pwh" type="text" maxlength="120" value="' + esc(G.hint) + '" placeholder="مثال: اسم أول كتاب قريته">' +
+        '<div class="hintline">اكتب حاجة تفتكّرك، مش كلمة السر نفسها.</div></div>' +
+      '<div id="pwWarn">' + pwWarn() + '</div>' +
+      (G.err ? '<div class="warnline">' + esc(G.err) + '</div>' : '') +
+      '<button class="btn btn-primary btn-block" data-act="gate-create"' + (G.busy ? ' disabled' : '') + '>' + (G.busy ? 'لحظة…' : 'كمّل') + '</button>' +
+    '</div>'
+  );
+}
+function pwWarn(){
+  const pw = G.pw || '';
+  const bad = [];
+  if (pw && pw.length < 6) bad.push('أقل من 6 حروف');
+  if (/^\d+$/.test(pw)) bad.push('أرقام بس سهل تخمينها');
+  if (/^(123456|password|12345678|qwerty|111111|000000)$/i.test(pw)) bad.push('دي من أشهر كلمات السر');
+  if (pw && pw.length < 8 && pw.length >= 6) bad.push('أطول شوية يبقى أقوى');
+  if (!bad.length) return '';
+  return '<div class="hintline">ملاحظة: ' + esc(bad.join(' — ')) + '</div>';
+}
+
+function gatePhrase(){
+  const words = String(G.phrase || '').split(' ').filter(Boolean);
+  return gateCard(
+    '<div class="logo">' + ico('key',26) + '</div>' + '<h1 class="h1">عبارة الاسترجاع</h1>' +
+    '<p class="muted small" style="margin-top:4px">دي الطريقة الوحيدة ترجّع بيها بياناتك لو نسيت كلمة السر.</p>' +
+    '<div class="card stack" style="margin-top:14px">' +
+      '<div class="phrase">' + words.map(w => '<span>' + esc(w) + '</span>').join('') + '</div>' +
+      '<div class="warnline" style="font-weight:600">اكتب العبارة دلوقتي. لو نسيت كلمة السر ومعاكش العبارة، بياناتك هتضيع نهائيًا.</div>' +
+      '<div class="field" style="margin-top:10px"><label class="label" for="phType">اكتب العبارة هنا عشان تتأكد إنك حفظتها</label>' +
+        '<input class="input" id="phType" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(G.typed) + '"></div>' +
+      '<button class="btn btn-primary btn-block" data-act="gate-phrase-ok"' + (phraseOk(G.typed, G.phrase) ? '' : ' disabled') + '>حفظتها، كمّل</button>' +
+    '</div>'
+  );
+}
+
+function gateTheme(){
+  const dark = isDark();
+  return gateCard(
+    '<div class="logo">' + ico('palette',26) + '</div>' + '<h1 class="h1">اختار ألوانك</h1>' +
+    '<p class="muted small" style="margin-top:4px">كل حاجة بتتغير على طول. تقدر تغيّرها بعدين من الإعدادات.</p>' +
+    '<div class="card stack" style="margin-top:14px">' +
+      '<div class="swatches" id="swatches">' + paletteSwatches() + '</div>' +
+      '<div class="field" style="margin-top:10px"><span class="label">الوضع</span>' + modeSeg() + '</div>' +
+      '<button class="btn btn-primary btn-block" data-act="gate-theme-ok">تمام، افتح التطبيق</button>' +
+    '</div>'
+  );
+}
+
+function gateLock(){
+  const a = getAttempts(), left = remainingLock(a), fails = num(a.fails, 0);
+  const hint = fails >= 2 && VM && VM.hint ? '<div class="hintline">تلميحك: ' + esc(VM.hint) + '</div>' : '';
+  return gateCard(
+    '<div class="logo">' + ico('lock',26) + '</div>' + '<h1 class="h1">مساحتك مقفولة</h1>' +
+    '<p class="muted small" style="margin-top:4px">اكتب كلمة السر عشان تفتح.</p>' +
+    '<div class="card stack" style="margin-top:14px">' +
+      '<div class="field"><label class="label" for="pwUnlock">كلمة السر</label>' +
+        '<input class="input" id="pwUnlock" type="password" autocomplete="current-password"></div>' +
+      hint +
+      (G.err ? '<div class="warnline">' + esc(G.err) + '</div>' : '') +
+      '<div id="lockTick">' + (left > 0 ? '<div class="warnline">استنى ' + left + ' ثانية قبل المحاولة تاني.</div>' : '') + '</div>' +
+      '<button class="btn btn-primary btn-block" data-act="gate-unlock"' + (left > 0 || G.busy ? ' disabled' : '') + '>' + (G.busy ? 'بنفتح…' : 'افتح') + '</button>' +
+      '<div class="row between" style="margin-top:4px">' +
+        '<button class="btn btn-ghost btn-sm" data-act="gate-recover">نسيت كلمة السر</button>' +
+        '<button class="btn btn-danger btn-sm" data-act="gate-reset">تصفير التطبيق</button>' +
+      '</div>' +
+      (G.resetStep === 1 ? '<div class="divider"></div><div class="warnline">ده هيمسح كل حاجة على الجهاز: البيانات والعبارة والألوان. مفيش رجوع.</div>' +
+        '<div class="row" style="margin-top:8px"><button class="btn btn-danger grow" data-act="gate-reset-yes">أيوه امسح كل حاجة</button>' +
+        '<button class="btn btn-ghost grow" data-act="gate-reset-no">لأ</button></div>' : '') +
+    '</div>'
+  );
+}
+
+function gateRecover(){
+  return gateCard(
+    '<div class="logo">' + ico('key',26) + '</div>' + '<h1 class="h1">استرجاع بعبارة الاسترجاع</h1>' +
+    '<p class="muted small" style="margin-top:4px">اكتب الخمس كلمات، وبعدها تحدد كلمة سر جديدة. هتطلعلك عبارة جديدة، والقديمة بتتوقف.</p>' +
+    '<div class="card stack" style="margin-top:14px">' +
+      '<div class="field"><label class="label" for="recPhrase">عبارة الاسترجاع</label>' +
+        '<input class="input" id="recPhrase" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="خمس كلمات بينهم مسافة" value="' + esc(G.recPhrase || '') + '"></div>' +
+      '<div class="field"><label class="label" for="recPw">كلمة سر جديدة</label>' +
+        '<input class="input" id="recPw" type="password" autocomplete="new-password" value="' + esc(G.recPw || '') + '"></div>' +
+      '<div class="field"><label class="label" for="recPw2">تأكيدها</label>' +
+        '<input class="input" id="recPw2" type="password" autocomplete="new-password" value="' + esc(G.recPw2 || '') + '"></div>' +
+      (G.err ? '<div class="warnline">' + esc(G.err) + '</div>' : '') +
+      '<button class="btn btn-primary btn-block" data-act="gate-recover-go"' + (G.busy ? ' disabled' : '') + '>' + (G.busy ? 'لحظة…' : 'رجّع بياناتي') + '</button>' +
+      '<button class="btn btn-ghost btn-block" data-act="gate-back-lock">رجوع</button>' +
+    '</div>'
+  );
+}
+
+function gateNewPhrase(){
+  const words = String(G.phrase || '').split(' ').filter(Boolean);
+  return gateCard(
+    '<div class="logo">' + ico('check',26) + '</div>' + '<h1 class="h1">عبارة الاسترجاع الجديدة</h1>' +
+    '<p class="muted small" style="margin-top:4px">العبارة القديمة مابقتش تشتغل. اكتب الجديدة دي واحفظها.</p>' +
+    '<div class="card stack" style="margin-top:14px">' +
+      '<div class="phrase">' + words.map(w => '<span>' + esc(w) + '</span>').join('') + '</div>' +
+      '<div class="warnline" style="font-weight:600">لو ضاعت منك دي كمان، مفيش طريقة تانية.</div>' +
+      '<div class="field" style="margin-top:10px"><label class="label" for="npType">اكتب العبارة للتأكيد</label>' +
+        '<input class="input" id="npType" type="text" autocomplete="off" spellcheck="false" value="' + esc(G.typed) + '"></div>' +
+      '<button class="btn btn-primary btn-block" data-act="gate-newphrase-ok"' + (phraseOk(G.typed, G.phrase) ? '' : ' disabled') + '>تمام، ادخل التطبيق</button>' +
+    '</div>'
+  );
+}
+
+/* عدّاد التأخير */
+let lockTicker = 0;
+function startLockTick(){
+  clearInterval(lockTicker);
+  const a = getAttempts();
+  if (remainingLock(a) <= 0) return;
+  lockTicker = setInterval(() => {
+    const left = remainingLock(getAttempts());
+    const box = $('#lockTick');
+    const btn = document.querySelector('[data-act="gate-unlock"]');
+    if (box) box.innerHTML = left > 0 ? '<div class="warnline">استنى ' + left + ' ثانية قبل المحاولة تاني.</div>' : '';
+    if (btn) btn.disabled = left > 0;
+    if (left <= 0) clearInterval(lockTicker);
+  }, 1000);
+}
+/* ============================================================
+   أدوات عرض مشتركة
+   ============================================================ */
+const ACTIONS = {};
+let TAB = 'home';
+let SCREEN = null;
+const VIEWS = {};
+let POMO = { running: false, phase: 'focus', endAt: 0, left: 0, subject: '', tick: 0 };
+let SCH = { day: dayKeyOf(new Date()), edit: -1 };
+let CARDREV = { queue: [], idx: 0, shown: false, subject: '' };
+
+function barHTML(p, cls){ return '<div class="bar ' + (cls || '') + '"><i style="width:' + clamp(p, 0, 100) + '%"></i></div>'; }
+function statHTML(v, k){ return '<div class="stat"><div class="v">' + v + '</div><div class="k">' + k + '</div></div>'; }
+function emptyHTML(txt){ return '<p class="muted small center" style="padding:10px 0">' + esc(txt) + '</p>'; }
+/* عنوان صغير فوق النص بدل ما نحطه في نفس السطر — بيمنع مشاكل اتجاه النص المختلط */
+function fieldLine(label, val){
+  if (!val) return '';
+  return '<div style="margin-top:8px"><div class="tiny muted">' + esc(label) + '</div>' +
+    '<div class="small" style="white-space:pre-wrap">' + esc(val) + '</div></div>';
+}
+
+/* ---------- قراءات من البيانات ---------- */
+function tasksOn(date){ return D.tasks.filter(t => t.date === date).sort((a, b) => (a.at || 0) - (b.at || 0)); }
+function overdueTasks(){
+  const today = localDate();
+  return D.tasks.filter(t => !t.done && t.date < today).sort((a, b) => a.date < b.date ? -1 : 1);
+}
+function minutesOn(date){ return D.studyLog.filter(l => l.date === date).reduce((s, l) => s + num(l.minutes, 0), 0); }
+function minutesBetween(from, to){
+  return D.studyLog.filter(l => l.date >= from && l.date <= to).reduce((s, l) => s + num(l.minutes, 0), 0);
+}
+function goalsOf(type, key){ const g = D.goals[type] || {}; return g[key] || []; }
+function ensureGoals(type, key){
+  if (!D.goals[type]) D.goals[type] = {};
+  if (!Array.isArray(D.goals[type][key])) D.goals[type][key] = [];
+  return D.goals[type][key];
+}
+function getSchedule(){
+  if (!D.schedule) D.schedule = scheduleFromDefault();
+  return D.schedule;
+}
+function todayBlocks(){
+  const s = getSchedule(), k = dayKeyOf(new Date());
+  return (s[k] || []).slice().sort((a, b) => hmToMin(a.f) - hmToMin(b.f));
+}
+function currentBlockIndex(blocks){
+  const now = new Date(), m = now.getHours() * 60 + now.getMinutes();
+  for (let i = 0; i < blocks.length; i++) {
+    if (m >= hmToMin(blocks[i].f) && m < hmToMin(blocks[i].t)) return i;
+  }
+  return -1;
+}
+function timedMessages(today){
+  const list = Array.isArray(CONFIG.MSGS) ? CONFIG.MSGS : [];
+  return list.filter(m => m && isDate(m.d)).map(m => ({
+    d: m.d, t: String(m.t || ''), b: String(m.b || ''),
+    locked: m.d > today
+  })).sort((a, b) => a.d < b.d ? -1 : 1);
+}
+function habitsStreak(h){
+  const days = Array.isArray(h.days) ? h.days.slice().sort() : [];
+  if (!days.length) return 0;
+  const set = new Set(days);
+  let cursor = set.has(localDate()) ? localDate() : addDays(localDate(), -1);
+  let n = 0;
+  while (set.has(cursor)) { n++; cursor = addDays(cursor, -1); }
+  return n;
+}
+
+/* ============================================================
+   1) الرئيسية
+   ============================================================ */
+VIEWS.home = {
+  title: 'الرئيسية',
+  render(){
+    const today = localDate();
+    const t = tasksOn(today), done = t.filter(x => x.done).length;
+    const wk = goalsOf('weekly', weekStart(today)), wdone = wk.filter(g => g.done).length;
+    const due = dueCards(D.mistakes, today);
+    const mins = minutesOn(today);
+    const blocks = todayBlocks();
+    const ci = currentBlockIndex(blocks);
+    const msgs = timedMessages(today);
+    const exams = D.exams.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+    const isFri = parseDate(today).getDay() === 5;
+    const monthReview = isLastDaysOfMonth(today, 3);
+    let h = '';
+
+    h += '<div class="card">';
+    h += '<div class="row between"><div><div class="h1">أهلاً يا ' + esc(CONFIG.NAME) + '</div>';
+    h += '<div class="small muted">' + esc(fmtDate(today)) + '</div></div>';
+    h += '<span class="pill">' + esc(CONFIG.GRADE) + '</span></div>';
+    if (!D.welcomeOff) {
+      h += '<div class="divider"></div><div class="row top"><p class="small grow">' + esc(CONFIG.WELCOME) + '</p>' +
+           '<button class="x" data-act="welcome-off" aria-label="اقفل الترحيب">✕</button></div>';
+    }
+    h += '<button class="btn btn-primary btn-block" style="margin-top:10px" data-act="quick-pomo">▶ ابدأ جلسة تركيز</button>';
+    h += '</div>';
+
+    h += '<div class="grid2" style="margin-top:10px">';
+    h += statHTML(mins + '<span class="small"> د</span>', 'دقايق مذاكرة النهاردة');
+    h += statHTML(done + '/' + t.length, 'مهام النهاردة');
+    h += statHTML(String(due.length), 'أخطاء مستحقة للمراجعة');
+    h += statHTML(wdone + '/' + wk.length, 'أهداف الأسبوع');
+    h += '</div>';
+
+    if (isFri || monthReview) {
+      h += '<div class="card hl" style="margin-top:10px"><div class="h2">وقت المراجعة</div>';
+      if (isFri) h += '<p class="small">النهاردة جمعة، يعني مراجعة أسبوعية: بص على أهداف الأسبوع واكتب اللي اتحقق واللي وقف قصادك.</p>' +
+        '<button class="btn btn-sm" style="margin-top:6px" data-act="go-goals">افتح الأهداف والمراجعة</button>';
+      if (monthReview) h += '<p class="small" style="margin-top:6px">آخر أيام الشهر: وقت مراجعة الشهر. راجع أهداف الشهر قبل ما يخلص.</p>' +
+        '<button class="btn btn-sm" style="margin-top:6px" data-act="go-goals">راجع أهداف الشهر</button>';
+      h += '</div>';
+    }
+
+    if (t.length) {
+      h += '<div class="sec"><h2>مهام النهاردة</h2><button class="link" data-act="go-tasks">كل المهام</button></div>';
+      h += '<div class="card">' + barHTML(pct(done, t.length)) +
+        '<div class="small muted" style="margin-top:6px">خلصت ' + done + ' من ' + t.length + '</div></div>';
+    }
+
+    if (msgs.length) {
+      h += '<div class="sec"><h2>رسايل ليك</h2></div>';
+      msgs.forEach(m => {
+        if (m.locked) {
+          h += '<div class="card locked"><div class="row between"><div><div class="h2">🔒 رسالة لسه مقفولة</div>' +
+            '<div class="small muted">بتتفتح يوم ' + esc(fmtShort(m.d)) + '</div></div></div></div>';
+        } else {
+          h += '<div class="card"><div class="h2">' + esc(m.t || 'رسالة') + '</div>' +
+            '<div class="small muted">' + esc(fmtShort(m.d)) + '</div>' +
+            '<p class="small" style="margin-top:6px;white-space:pre-wrap">' + esc(m.b) + '</p></div>';
+        }
+      });
+    }
+
+    h += '<div class="sec"><h2>جدول النهاردة</h2><button class="link" data-act="go-schedule">الجدول كامل</button></div>';
+    if (!blocks.length) h += '<div class="card">' + emptyHTML('مفيش بلوكات لليوم ده. تقدر تضيفها من الجدول.') + '</div>';
+    else {
+      h += '<div class="card">';
+      blocks.forEach((b, i) => {
+        h += '<div class="item' + (i === ci ? ' hl' : '') + '" style="' + (i === ci ? 'border-radius:10px;padding-inline:8px' : '') + '">' +
+          '<div class="grow"><div class="t">' + esc(b.n) + '</div>' +
+          '<div class="s">' + esc(to12h(b.f)) + ' — ' + esc(to12h(b.t)) + (i === ci ? ' · دلوقتي' : '') + '</div></div></div>';
+      });
+      h += '</div>';
+    }
+
+    h += '<div class="sec"><h2>الامتحانات</h2></div><div class="card">';
+    if (!exams.length) h += emptyHTML('مفيش امتحانات متسجلة.');
+    exams.forEach(e => {
+      const left = dayDiff(today, e.date);
+      const label = left > 0 ? 'فاضل ' + left + ' يوم' : (left === 0 ? 'النهاردة' : 'عدّى');
+      h += '<div class="item"><div class="grow"><div class="t">' + esc(e.title) + '</div>' +
+        '<div class="s">' + esc(fmtDate(e.date)) + ' · ' + esc(label) + '</div></div>' +
+        '<button class="x" data-act="exam-del" data-id="' + esc(e.id) + '" aria-label="امسح الامتحان">✕</button></div>';
+    });
+    h += '<div class="grid2" style="margin-top:10px">' +
+      '<input class="input" id="exTitle" placeholder="اسم الامتحان" aria-label="اسم الامتحان">' +
+      '<input class="input" id="exDate" type="date" aria-label="تاريخ الامتحان"></div>' +
+      '<button class="btn btn-block" style="margin-top:8px" data-act="exam-add">أضف امتحان</button></div>';
+    return h;
+  }
+};
+
+/* ============================================================
+   2) المهام
+   ============================================================ */
+VIEWS.tasks = {
+  title: 'المهام',
+  render(){
+    const today = localDate();
+    const t = tasksOn(today), done = t.filter(x => x.done).length;
+    const over = overdueTasks();
+    let h = '';
+    h += '<div class="card"><div class="h2">مهام النهاردة</div>' +
+      '<div class="row" style="margin-top:8px"><input class="input grow" id="taskNew" placeholder="اكتب مهمة جديدة" aria-label="مهمة جديدة">' +
+      '<button class="btn btn-primary" data-act="task-add">أضف</button></div>' +
+      '<div style="margin-top:10px">' + barHTML(pct(done, t.length)) + '</div>' +
+      '<div class="small muted" style="margin-top:6px">' + (t.length ? 'خلصت ' + done + ' من ' + t.length + ' (' + pct(done, t.length) + '%)' : 'لسه مفيش مهام النهاردة') + '</div></div>';
+
+    h += '<div class="card">';
+    if (!t.length) h += emptyHTML('ابدأ بمهمة صغيرة واحدة.');
+    t.forEach(x => {
+      h += '<div class="item' + (x.done ? ' done' : '') + '">' +
+        '<button class="chk" role="checkbox" aria-checked="' + (x.done ? 'true' : 'false') + '" data-act="task-toggle" data-id="' + esc(x.id) + '" aria-label="' + esc(x.title) + '"><span class="box">' + (x.done ? '✓' : '') + '</span></button>' +
+        '<div class="grow"><div class="t">' + esc(x.title) + '</div></div>' +
+        '<button class="x" data-act="task-del" data-id="' + esc(x.id) + '" aria-label="امسح">✕</button></div>';
+    });
+    h += '</div>';
+
+    if (over.length) {
+      h += '<div class="sec"><h2>متأخرة</h2><button class="link" data-act="task-move-all">انقل الكل للنهاردة</button></div><div class="card">';
+      over.forEach(x => {
+        h += '<div class="item"><div class="grow"><div class="t">' + esc(x.title) + '</div>' +
+          '<div class="s">من ' + esc(fmtShort(x.date)) + '</div></div>' +
+          '<button class="btn btn-sm" data-act="task-move" data-id="' + esc(x.id) + '">للنهاردة</button></div>';
+      });
+      h += '</div>';
+    }
+    return h;
+  }
+};
+
+/* ============================================================
+   3) الأهداف
+   ============================================================ */
+function goalsBlock(type, key, label){
+  const list = goalsOf(type, key);
+  const done = list.filter(g => g.done).length;
+  let h = '<div class="card"><div class="row between"><div class="h2">' + esc(label) + '</div>' +
+    '<span class="pill gray">' + done + '/' + list.length + '</span></div>' +
+    '<div style="margin-top:8px">' + barHTML(pct(done, list.length)) + '</div>';
+  if (!list.length) h += emptyHTML('مفيش أهداف هنا لسه.');
+  list.forEach(g => {
+    h += '<div class="item' + (g.done ? ' done' : '') + '">' +
+      '<button class="chk" role="checkbox" aria-checked="' + (g.done ? 'true' : 'false') + '" data-act="goal-toggle" data-type="' + type + '" data-key="' + esc(key) + '" data-id="' + esc(g.id) + '" aria-label="' + esc(g.title) + '"><span class="box">' + (g.done ? '✓' : '') + '</span></button>' +
+      '<div class="grow"><div class="t">' + esc(g.title) + '</div></div>' +
+      '<button class="x" data-act="goal-del" data-type="' + type + '" data-key="' + esc(key) + '" data-id="' + esc(g.id) + '" aria-label="امسح">✕</button></div>';
+  });
+  h += '<div class="row" style="margin-top:8px"><input class="input grow" id="goalNew-' + type + '" placeholder="هدف جديد" aria-label="هدف جديد">' +
+    '<button class="btn" data-act="goal-add" data-type="' + type + '" data-key="' + esc(key) + '">أضف</button></div>';
+  return h + '</div>';
+}
+
+VIEWS.goals = {
+  title: 'الأهداف',
+  render(){
+    const today = localDate();
+    const wKey = weekStart(today), mKey = monthKey(today);
+    const wList = goalsOf('weekly', wKey), mList = goalsOf('monthly', mKey);
+    let h = '';
+    h += goalsBlock('weekly', wKey, 'أهداف الأسبوع');
+    h += '<p class="small muted" style="margin:8px 2px 12px">الأسبوع من ' + esc(fmtShort(wKey)) + ' (السبت) لـ ' + esc(fmtShort(weekEnd(today))) + ' (الجمعة)</p>';
+    h += goalsBlock('monthly', mKey, 'أهداف الشهر');
+    h += '<div class="card"><div class="h2">ترحيل</div><p class="small muted">بينقل الأهداف اللي ما اكملتش للفترة الجاية، من غير تكرار.</p>' +
+      '<div class="row" style="margin-top:8px">' +
+      '<button class="btn btn-sm grow" data-act="carry" data-type="weekly">رحّل للأسبوع الجاي</button>' +
+      '<button class="btn btn-sm grow" data-act="carry" data-type="monthly">رحّل للشهر الجاي</button></div></div>';
+
+    /* المراجعة */
+    const reviews = D.reviews.slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+    h += '<div class="sec"><h2>مراجعة الفترة</h2></div>';
+    h += '<div class="card"><p class="small muted">بتتحفظ مع عدد الأهداف اللي خلصت في الفترة.</p>' +
+      '<div class="field" style="margin-top:8px"><label class="label" for="rvAch">إيه اللي اتحقق؟</label><textarea class="textarea" id="rvAch"></textarea></div>' +
+      '<div class="field"><label class="label" for="rvBlk">إيه اللي وقف قصادك؟</label><textarea class="textarea" id="rvBlk"></textarea></div>' +
+      '<div class="field"><label class="label" for="rvNxt">هتعمل إيه بعد كده؟</label><textarea class="textarea" id="rvNxt"></textarea></div>' +
+      '<div class="row">' +
+      '<button class="btn btn-primary grow" data-act="review-save" data-type="weekly" data-key="' + esc(wKey) + '">حفظ مراجعة الأسبوع</button>' +
+      '<button class="btn grow" data-act="review-save" data-type="monthly" data-key="' + esc(mKey) + '">حفظ مراجعة الشهر</button></div></div>';
+
+    if (reviews.length) {
+      h += '<div class="sec"><h2>آخر 5 مراجعات</h2></div>';
+      reviews.slice(0, 5).forEach(r => {
+        h += '<div class="card"><div class="row between"><div class="h2">' + (r.type === 'weekly' ? 'مراجعة أسبوع' : 'مراجعة شهر') + '</div>' +
+          '<span class="pill gray">' + num(r.done, 0) + '/' + num(r.total, 0) + '</span></div>' +
+          '<div class="small muted">' + esc(r.type === 'weekly' ? ('أسبوع ' + fmtShort(r.period)) : ('شهر ' + r.period)) + '</div>' +
+          fieldLine('إيه اللي اتحقق', r.achieved) +
+          fieldLine('إيه اللي وقف قصادي', r.blocked) +
+          fieldLine('هعمل إيه بعد كده', r.next) +
+          '<div class="row" style="margin-top:6px"><button class="btn btn-sm" data-act="review-del" data-id="' + esc(r.id) + '">امسح</button></div></div>';
+      });
+    }
+    return h;
+  }
+};
+
+/* ============================================================
+   4) الجدول
+   ============================================================ */
+VIEWS.schedule = {
+  title: 'الجدول',
+  render(){
+    const s = getSchedule();
+    const day = SCH.day;
+    const list = (s[day] || []).slice().sort((a, b) => hmToMin(a.f) - hmToMin(b.f));
+    const isToday = day === dayKeyOf(new Date());
+    const ci = isToday ? currentBlockIndex(list) : -1;
+    let h = '';
+    h += '<div class="card"><div class="chips wrap">' + DAYS.map(d =>
+      '<button class="chip' + (d.k === day ? ' sel' : '') + '" data-act="sched-day" data-id="' + d.k + '">' + d.n + '</button>').join('') + '</div></div>';
+
+    h += '<div class="sec"><h2>' + esc(dayNameOf(day)) + '</h2><span class="small muted">' + list.length + ' بلوك</span></div><div class="card">';
+    if (!list.length) h += emptyHTML('مفيش بلوكات في اليوم ده.');
+    list.forEach((b, i) => {
+      h += '<div class="item' + (i === ci ? ' hl' : '') + '"><div class="grow"><div class="t">' + esc(b.n) + '</div>' +
+        '<div class="s">' + esc(to12h(b.f)) + ' — ' + esc(to12h(b.t)) + '</div></div>' +
+        '<button class="btn btn-sm" data-act="sched-edit" data-id="' + i + '">تعديل</button>' +
+        '<button class="x" data-act="sched-del" data-id="' + i + '" aria-label="امسح">✕</button></div>';
+    });
+    h += '</div>';
+
+    const ed = SCH.edit >= 0 ? list[SCH.edit] : null;
+    h += '<div class="card" style="margin-top:10px"><div class="h2">' + (ed ? 'تعديل بلوك' : 'أضف بلوك') + '</div>' +
+      '<div class="grid-sched" style="margin-top:8px">' +
+      '<div><label class="label" for="bf">من</label><input class="input" id="bf" type="time" value="' + esc(ed ? ed.f : '') + '"></div>' +
+      '<div><label class="label" for="bt">لـ</label><input class="input" id="bt" type="time" value="' + esc(ed ? ed.t : '') + '"></div>' +
+      '<div class="full"><label class="label" for="bn">إيه</label><input class="input" id="bn" type="text" value="' + esc(ed ? ed.n : '') + '"></div></div>' +
+      '<div class="row" style="margin-top:8px"><button class="btn btn-primary grow" data-act="sched-save">' + (ed ? 'احفظ التعديل' : 'أضف') + '</button>' +
+      (ed ? '<button class="btn" data-act="sched-cancel">إلغاء</button>' : '') + '</div>' +
+      (SCH.resetStep === 1 ? '<div class="divider"></div><div class="warnline">هيرجع الجدول كله للافتراضي، وكل تعديلاتك هتضيع.</div>' +
+        '<div class="row" style="margin-top:8px"><button class="btn btn-danger grow" data-act="sched-reset-yes">أيوه رجّعه</button>' +
+        '<button class="btn btn-ghost grow" data-act="sched-reset-no">لأ</button></div>' : '') +
+      '</div>';
+
+    h += '<div class="row" style="margin-top:10px"><button class="btn btn-ghost btn-block" data-act="sched-reset">رجّع الجدول الافتراضي</button></div>';
+
+    h += '<div class="stack" style="margin-top:12px">' +
+      '<details class="block"><summary>نظام التراكمات (90 دقيقة)</summary><div class="body"><ol>' +
+      '<li>10 دقايق مراجعة سريعة للي فات.</li>' +
+      '<li>50 دقيقة فهم ومذاكرة الجزء المتراكم.</li>' +
+      '<li>25 دقيقة حل أسئلة وتطبيق.</li>' +
+      '<li>5 دقايق تسجيل اللي اتعمل واللي فاضل.</li></ol></div></details>' +
+      '<details class="block"><summary>الأولويات</summary><div class="body"><ol>' +
+      '<li>الدروس المتراكمة اللي الدروس اللي بعدها بتعتمد عليها.</li>' +
+      '<li>التراكمات اللي في المنهج الحالي.</li>' +
+      '<li>متابعة الدروس الجديدة.</li>' +
+      '<li>المراجعة والاختبارات.</li></ol></div></details>' +
+      '<details class="block"><summary>نصايح</summary><div class="body"><ul>' +
+      '<li>التزم بالجدول قد ما تقدر.</li>' +
+      '<li>راجع الدرس في نفس اليوم.</li>' +
+      '<li>متنقلش لمادة جديدة قبل ما تتقن الجزء الحالي.</li>' +
+      '<li>خد راحات قصيرة منتظمة.</li>' +
+      '<li>نام كفايتك.</li>' +
+      '<li>لو ضاع يوم، كمّل من اليوم اللي بعده من غير ما تكدّس كل حاجة.</li></ul></div></details>' +
+      '</div>' +
+      '<div class="card center" style="margin-top:10px"><p style="font-weight:700">خطوة بخطوة.. نصل إلى هدفنا.</p></div>';
+    return h;
+  }
+};
+/* ============================================================
+   5) التركيز (بومودورو)
+   ============================================================ */
+function subjectsList(){
+  const set = new Set();
+  D.studyLog.forEach(l => { if (l.subject) set.add(l.subject); });
+  D.mistakes.forEach(m => { if (m.subject) set.add(m.subject); });
+  ['إنجليزي', 'عربي', 'تاريخ', 'فيزياء', 'رياضيات', 'علوم'].forEach(s => set.add(s));
+  return Array.from(set);
+}
+function pomoRemaining(){
+  if (POMO.running) return Math.max(0, Math.round((POMO.endAt - Date.now()) / 1000));
+  return Math.max(0, POMO.left || 0);
+}
+function pomoTotal(){
+  const m = POMO.phase === 'focus' ? num(D.pomo.focus, 25) : num(D.pomo.break, 5);
+  return Math.max(1, m) * 60;
+}
+function fmtClock(sec){
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return pad2(m) + ':' + pad2(s);
+}
+function beep(){
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    [0, 0.28, 0.56].forEach((t, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = i === 2 ? 880 : 660;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t + 0.22);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.24);
+    });
+    setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1400);
+  } catch (e) {}
+}
+function pomoTick(){
+  if (!POMO.running) return;
+  const left = pomoRemaining();
+  const el = $('#pomoTime');
+  if (el) el.textContent = fmtClock(left);
+  if (left <= 0) pomoFinish();
+}
+function startPomoTicker(){
+  clearInterval(POMO.tick);
+  POMO.tick = setInterval(pomoTick, 250);
+}
+function pomoFinish(){
+  clearInterval(POMO.tick);
+  POMO.running = false;
+  if (D.pomo.sound) beep();
+  if (POMO.phase === 'focus') {
+    const mins = Math.max(1, num(D.pomo.focus, 25));
+    D.studyLog.push({ id: uid(), date: localDate(), subject: POMO.subject || '', minutes: mins, learned: 'جلسة تركيز', wrong: '', answer: '', at: Date.now() });
+    D.pomo.done = num(D.pomo.done, 0) + 1;
+    POMO.phase = 'break'; POMO.left = Math.max(1, num(D.pomo.break, 5)) * 60;
+    save(); toast('خلصت جلسة التركيز ✓ اتسجلت في السجل');
+  } else {
+    POMO.phase = 'focus'; POMO.left = Math.max(1, num(D.pomo.focus, 25)) * 60;
+    toast('خلصت الراحة، يلا جلسة تانية');
+  }
+  if (TAB === 'pomodoro') render();
+  else save();
+}
+
+VIEWS.pomodoro = {
+  title: 'التركيز',
+  render(){
+    const left = POMO.running ? pomoRemaining() : (POMO.left || pomoTotal());
+    const subs = subjectsList();
+    let h = '';
+    h += '<div class="card"><div class="row between"><span class="pill">' + (POMO.phase === 'focus' ? 'تركيز' : 'راحة') + '</span>' +
+      '<span class="small muted">جلسات خلصت: ' + num(D.pomo.done, 0) + '</span></div>' +
+      '<div class="timer" id="pomoTime" aria-live="off">' + fmtClock(left) + '</div>' +
+      '<div style="margin-top:8px">' + barHTML(pct(pomoTotal() - left, pomoTotal())) + '</div>' +
+      '<div class="row" style="margin-top:12px">' +
+      '<button class="btn btn-primary grow" data-act="pomo-toggle">' + (POMO.running ? 'إيقاف مؤقت' : 'ابدأ') + '</button>' +
+      '<button class="btn grow" data-act="pomo-reset">تصفير</button></div></div>';
+
+    h += '<div class="card"><div class="grid2">' +
+      '<div class="field"><label class="label" for="pFocus">دقايق التركيز</label>' +
+      '<input class="input" id="pFocus" type="number" min="1" max="120" value="' + num(D.pomo.focus, 25) + '"></div>' +
+      '<div class="field"><label class="label" for="pBreak">دقايق الراحة</label>' +
+      '<input class="input" id="pBreak" type="number" min="1" max="60" value="' + num(D.pomo.break, 5) + '"></div></div>' +
+      '<div class="field"><label class="label" for="pSubj">المادة</label>' +
+      '<input class="input" id="pSubj" list="subjList" value="' + esc(POMO.subject) + '" placeholder="بتذاكر إيه؟">' +
+      '<datalist id="subjList">' + subs.map(s => '<option value="' + esc(s) + '">').join('') + '</datalist></div>' +
+      '<label class="row small" style="gap:8px"><input type="checkbox" id="pSound"' + (D.pomo.sound ? ' checked' : '') + ' style="width:22px;height:22px"> صوت في آخر الجلسة</label>' +
+      '<button class="btn btn-block" style="margin-top:10px" data-act="pomo-save">احفظ الإعدادات</button>' +
+      '<p class="hintline">كل جلسة تركيز بتخلص بتتسجل لوحدها في سجل المذاكرة.</p></div>';
+    return h;
+  }
+};
+
+/* ============================================================
+   6) سجل المذاكرة
+   ============================================================ */
+VIEWS.log = {
+  title: 'السجل',
+  render(){
+    const subs = subjectsList();
+    const list = D.studyLog.slice().sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 40);
+    let h = '';
+    h += '<div class="card"><div class="h2">سجّل مذاكرة</div>' +
+      '<div class="grid2" style="margin-top:8px">' +
+      '<div class="field"><label class="label" for="lgSubj">المادة</label><input class="input" id="lgSubj" list="subjList2" placeholder="مثال: إنجليزي">' +
+      '<datalist id="subjList2">' + subs.map(s => '<option value="' + esc(s) + '">').join('') + '</datalist></div>' +
+      '<div class="field"><label class="label" for="lgMin">الدقايق</label><input class="input" id="lgMin" type="number" min="1" max="600" value="30"></div></div>' +
+      '<div class="field"><label class="label" for="lgLearn">ذاكرت إيه؟</label><textarea class="textarea" id="lgLearn"></textarea></div>' +
+      '<div class="field"><label class="label" for="lgWrong">غلطت في إيه؟</label><textarea class="textarea" id="lgWrong"></textarea>' +
+      '<div class="hintline">أي حاجة تكتبها هنا بتتحول لوحدها لكارت في دفتر الأخطاء.</div></div>' +
+      '<div class="field"><label class="label" for="lgAns">الإجابة الصح</label><textarea class="textarea" id="lgAns"></textarea></div>' +
+      '<button class="btn btn-primary btn-block" data-act="log-save">احفظ</button></div>';
+
+    h += '<div class="sec"><h2>آخر التسجيلات</h2><span class="small muted">' + D.studyLog.length + ' تسجيل</span></div>';
+    if (!list.length) h += '<div class="card">' + emptyHTML('لسه مفيش تسجيلات.') + '</div>';
+    list.forEach(l => {
+      h += '<div class="card"><div class="row between"><div class="h2">' + esc(l.subject || 'من غير مادة') + '</div>' +
+        '<span class="pill">' + num(l.minutes, 0) + ' د</span></div>' +
+        '<div class="small muted">' + esc(fmtShort(l.date)) + '</div>' +
+        fieldLine('ذاكرت', l.learned) + fieldLine('غلطت في', l.wrong) + fieldLine('الإجابة الصح', l.answer) +
+        '<div class="row" style="margin-top:6px"><button class="btn btn-sm" data-act="log-del" data-id="' + esc(l.id) + '">امسح</button></div></div>';
+    });
+    return h;
+  }
+};
+
+/* ============================================================
+   7) دفتر الأخطاء
+   ============================================================ */
+VIEWS.mistakes = {
+  title: 'الأخطاء',
+  render(){
+    const today = localDate();
+    const due = dueCards(D.mistakes, today);
+    const mastered = D.mistakes.filter(m => m.mastered).length;
+    let h = '';
+    h += '<div class="card"><div class="row between"><div class="h2">مستحق للمراجعة</div>' +
+      '<span class="pill">' + due.length + '</span></div>' +
+      '<p class="small muted">المراجعة بتبعد: بعد يوم، 3 أيام، أسبوع، أسبوعين. بعد آخر مرة الكارت بيتعلّم "اتقنته".</p>' +
+      '<div class="row" style="margin-top:8px">' +
+      '<button class="btn btn-primary grow" data-act="rev-start"' + (due.length ? '' : ' disabled') + '>ابدأ المراجعة (' + due.length + ')</button>' +
+      '<span class="small muted">اتقنت ' + mastered + ' من ' + D.mistakes.length + '</span></div></div>';
+
+    if (CARDREV.queue.length && CARDREV.idx < CARDREV.queue.length) {
+      const c = CARDREV.queue[CARDREV.idx];
+      h += '<div class="card hl"><div class="row between"><span class="small muted">كارت ' + (CARDREV.idx + 1) + ' من ' + CARDREV.queue.length + '</span>' +
+        '<span class="pill">' + esc(c.subject) + '</span></div>' +
+        '<div class="rev-q" style="margin-top:8px">' + esc(c.question) + '</div>';
+      if (CARDREV.shown) {
+        h += '<div class="rev-a" style="margin-top:10px"><div class="tiny muted">الإجابة الصح</div>' +
+          '<div style="margin-top:3px;white-space:pre-wrap">' + esc(c.answer) + '</div></div>' +
+          '<div class="row" style="margin-top:10px">' +
+          '<button class="btn btn-primary grow" data-act="rev-got">حليتها ✓</button>' +
+          '<button class="btn grow" data-act="rev-not">لسه ✗</button></div>';
+      } else {
+        h += '<button class="btn btn-primary btn-block" style="margin-top:10px" data-act="rev-show">اعرف الإجابة</button>';
+      }
+      h += '</div>';
+    }
+
+    h += '<div class="card"><div class="h2">أضف كارت بإيدك</div>' +
+      '<div class="field" style="margin-top:8px"><label class="label" for="mkSubj">المادة</label><input class="input" id="mkSubj" list="subjList3">' +
+      '<datalist id="subjList3">' + subjectsList().map(s => '<option value="' + esc(s) + '">').join('') + '</datalist></div>' +
+      '<div class="field"><label class="label" for="mkQ">السؤال / الغلطة</label><textarea class="textarea" id="mkQ"></textarea></div>' +
+      '<div class="field"><label class="label" for="mkA">الإجابة الصح</label><textarea class="textarea" id="mkA"></textarea></div>' +
+      '<button class="btn btn-primary btn-block" data-act="mk-add">أضف الكارت</button></div>';
+
+    const bySubj = {};
+    D.mistakes.forEach(m => { (bySubj[m.subject || 'عام'] = bySubj[m.subject || 'عام'] || []).push(m); });
+    const keys = Object.keys(bySubj);
+    h += '<div class="sec"><h2>كل الكروت</h2></div>';
+    if (!keys.length) h += '<div class="card">' + emptyHTML('لسه مفيش كروت.') + '</div>';
+    keys.forEach(k => {
+      h += '<div class="card"><div class="row between"><div class="h2">' + esc(k) + '</div><span class="pill gray">' + bySubj[k].length + '</span></div>';
+      bySubj[k].sort((a, b) => (a.mastered ? 1 : 0) - (b.mastered ? 1 : 0)).forEach(m => {
+        const st = m.mastered ? 'اتقنته ✓' : (dayDiff(today, m.due) <= 0 ? 'مستحق النهاردة' : 'المراجعة ' + fmtShort(m.due));
+        h += '<div class="item"><div class="grow"><div class="t">' + esc(m.question) + '</div>' +
+          '<div class="s">' + esc(m.answer) + '</div>' +
+          '<div class="s">' + esc(st) + ' · مستوى ' + num(m.level, 0) + '/4</div></div>' +
+          '<button class="x" data-act="mk-del" data-id="' + esc(m.id) + '" aria-label="امسح">✕</button></div>';
+      });
+      h += '</div>';
+    });
+    return h;
+  }
+};
+
+/* ============================================================
+   8) التقدم
+   ============================================================ */
+VIEWS.progress = {
+  title: 'التقدم',
+  render(){
+    const today = localDate();
+    const wKey = weekStart(today), wEnd = weekEnd(today);
+    const weekMin = minutesBetween(wKey, wEnd);
+    const mastered = D.mistakes.filter(m => m.mastered).length;
+    const bySubj = {};
+    D.studyLog.filter(l => l.date >= wKey && l.date <= wEnd).forEach(l => {
+      const k = l.subject || 'من غير مادة';
+      bySubj[k] = (bySubj[k] || 0) + num(l.minutes, 0);
+    });
+    const subjKeys = Object.keys(bySubj).sort((a, b) => bySubj[b] - bySubj[a]);
+    const maxMin = Math.max.apply(null, [1].concat(subjKeys.map(k => bySubj[k])));
+    const wrongBy = {};
+    D.mistakes.forEach(m => { wrongBy[m.subject || 'عام'] = (wrongBy[m.subject || 'عام'] || 0) + 1; });
+    const worst = Object.keys(wrongBy).sort((a, b) => wrongBy[b] - wrongBy[a])[0];
+    const days = [];
+    for (let i = 6; i >= 0; i--) { const d = addDays(today, -i); days.push({ d, m: minutesOn(d) }); }
+    const dmax = Math.max.apply(null, [1].concat(days.map(x => x.m)));
+
+    let h = '';
+    h += '<div class="grid2">' + statHTML((Math.round(weekMin / 6) / 10).toFixed(1) + '<span class="small"> ساعة</span>', 'ساعات الأسبوع') +
+      statHTML(mastered + '/' + D.mistakes.length, 'أخطاء اتقنتها') + '</div>';
+
+    h += '<div class="card" style="margin-top:10px"><div class="h2">آخر 7 أيام</div>' +
+      '<div class="week7" style="margin-top:8px">' + days.map(x =>
+        '<div class="col"><b>' + (x.m || '') + '</b><i style="height:' + Math.max(3, Math.round(x.m / dmax * 60)) + 'px"></i><em>' + esc(dayShort(x.d)) + '</em></div>'
+      ).join('') + '</div></div>';
+
+    h += '<div class="card" style="margin-top:10px"><div class="h2">دقايق كل مادة (الأسبوع)</div>';
+    if (!subjKeys.length) h += emptyHTML('مفيش مذاكرة مسجلة الأسبوع ده.');
+    subjKeys.forEach(k => {
+      h += '<div class="subjbar"><div><div class="nm">' + esc(k) + '</div>' +
+        '<div class="bar soft" style="margin-top:4px"><i style="width:' + pct(bySubj[k], maxMin) + '%"></i></div></div>' +
+        '<span class="small muted">' + bySubj[k] + ' د</span></div>';
+    });
+    h += '</div>';
+
+    h += '<div class="card" style="margin-top:10px"><div class="h2">أكتر مادة بتغلط فيها</div>' +
+      '<p class="small" style="margin-top:4px">' + (worst ? esc(worst) + ' — ' + wrongBy[worst] + ' كارت' : 'لسه مفيش بيانات.') + '</p></div>';
+
+    h += '<div class="sec"><h2>العادات</h2></div><div class="card">';
+    if (!D.habits.length) h += emptyHTML('ضيف عادة تتابعها كل يوم.');
+    D.habits.forEach(hab => {
+      const on = Array.isArray(hab.days) && hab.days.indexOf(today) >= 0;
+      h += '<div class="item"><button class="chk" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-act="habit-toggle" data-id="' + esc(hab.id) + '" aria-label="' + esc(hab.name) + '"><span class="box">' + (on ? '✓' : '') + '</span></button>' +
+        '<div class="grow"><div class="t">' + esc(hab.name) + '</div><div class="s">' + habitsStreak(hab) + ' يوم ورا بعض</div></div>' +
+        '<button class="x" data-act="habit-del" data-id="' + esc(hab.id) + '" aria-label="امسح">✕</button></div>';
+    });
+    h += '<div class="row" style="margin-top:8px"><input class="input grow" id="habNew" placeholder="عادة جديدة" aria-label="عادة جديدة">' +
+      '<button class="btn" data-act="habit-add">أضف</button></div></div>';
+    return h;
+  }
+};
+
+/* ============================================================
+   9) مساحتي
+   ============================================================ */
+VIEWS.space = {
+  title: 'مساحتي',
+  render(){
+    const notes = D.notes.slice().sort((a, b) => (b.updated || 0) - (a.updated || 0));
+    let h = '';
+    h += '<div class="card"><div class="row between"><div class="h2">ملاحظاتي</div>' +
+      '<button class="btn btn-sm" data-act="note-new">ملاحظة جديدة</button></div>' +
+      '<p class="hintline">بتتحفظ لوحدها وانت بتكتب.</p></div>';
+    if (!notes.length) h += '<div class="card">' + emptyHTML('مفيش ملاحظات لسه.') + '</div>';
+    notes.forEach(n => {
+      h += '<div class="card"><div class="field"><label class="label" for="nt-' + esc(n.id) + '">العنوان</label>' +
+        '<input class="input" id="nt-' + esc(n.id) + '" data-note-title="' + esc(n.id) + '" value="' + esc(n.title) + '" placeholder="عنوان"></div>' +
+        '<div class="field"><label class="label" for="nb-' + esc(n.id) + '">النص</label>' +
+        '<textarea class="textarea" id="nb-' + esc(n.id) + '" data-note-body="' + esc(n.id) + '" style="min-height:120px">' + esc(n.body) + '</textarea></div>' +
+        '<div class="row between"><span class="small muted">' + (n.updated ? 'آخر تعديل ' + esc(fmtShort(localDate(new Date(n.updated)))) : '') + '</span>' +
+        '<button class="btn btn-sm btn-danger" data-act="note-del" data-id="' + esc(n.id) + '">امسح</button></div></div>';
+    });
+    return h;
+  }
+};
+/* ============================================================
+   واجهة الثيم
+   ============================================================ */
+const ACCENTS = ['#3f7d7a', '#2f74c0', '#6b4fa3', '#b04a6e', '#c2553a', '#b1832a', '#3f7a4a', '#17808c', '#8c3a76', '#4a5158', '#d13b00', '#2e8f74'];
+
+function paletteSwatches(){
+  const list = PALETTES.concat(TH.customs.filter(p => p.id === '__custom'));
+  return list.map(p => {
+    const c = isDark() ? p.d : p.l;
+    const sel = TH.palette === p.id;
+    return '<button class="swatch' + (sel ? ' sel' : '') + '" data-act="pal" data-id="' + esc(p.id) + '" aria-pressed="' + sel + '" ' +
+      'style="background:' + c[0] + ';border-color:' + (sel ? c[3] : c[0]) + '">' +
+      '<span class="dots"><span class="dot" style="background:' + c[1] + '"></span>' +
+      '<span class="dot" style="background:' + c[3] + '"></span></span>' +
+      '<span class="nm" style="color:' + c[2] + '">' + esc(p.name) + '</span></button>';
+  }).join('');
+}
+function modeSeg(){
+  return '<div class="seg" role="group" aria-label="الوضع">' + [['auto', 'تلقائي'], ['light', 'فاتح'], ['dark', 'غامق']].map(x =>
+    '<button data-act="mode" data-id="' + x[0] + '" aria-pressed="' + (TH.mode === x[0]) + '">' + x[1] + '</button>').join('') + '</div>';
+}
+function accentRow(){
+  const p = effectivePalette();
+  const base = (p._base || (isDark() ? p.d : p.l))[3];
+  let h = '<div class="row" style="gap:8px">';
+  h += '<button class="x" data-act="accent" data-id="" aria-label="لون البالِت" title="لون البالِت" style="width:44px;height:44px;border-radius:50%;border:2px solid ' + ((TH.accent || '') === '' ? 'var(--text)' : 'var(--border)') + ';background:' + base + '">↺</button>';
+  ACCENTS.forEach(c => {
+    const on = TH.accent === c;
+    h += '<button class="x" data-act="accent" data-id="' + c + '" aria-label="لون" aria-pressed="' + on + '" style="width:44px;height:44px;border-radius:50%;border:2px solid ' + (on ? 'var(--text)' : 'transparent') + ';background:' + c + '"></button>';
+  });
+  h += '</div>';
+  h += '<div class="field" style="margin-top:10px"><label class="label" for="accentPick">أو لون على ذوقك</label>' +
+    '<input type="color" id="accentPick" data-accent-pick="1" value="' + esc(TH.accent || base) + '"></div>';
+  return h;
+}
+function segRow(act, opts, cur){
+  return '<div class="chips">' + opts.map((o, i) =>
+    '<button class="chip' + (cur === i ? ' sel' : '') + '" data-act="' + act + '" data-id="' + i + '">' + o + '</button>').join('') + '</div>';
+}
+function deriveDark(c){
+  const bg = mix(c[0], '#07090a', 0.86), card = mix(c[1], '#07090a', 0.76);
+  let text = c[2];
+  if (contrast(text, bg) < 4.5) text = mix(c[2], '#ffffff', 0.82);
+  if (contrast(text, bg) < 4.5) text = '#f2f4f6';
+  return [bg, card, text, c[3]];
+}
+function deriveLight(c){
+  const bg = mix(c[0], '#ffffff', 0.88), card = mix(c[1], '#ffffff', 0.9);
+  let text = c[2];
+  if (contrast(text, bg) < 4.5) text = mix(c[2], '#000000', 0.82);
+  if (contrast(text, bg) < 4.5) text = '#14181b';
+  return [bg, card, text, c[3]];
+}
+function customBuilder(){
+  const c = TH.customs.find(p => p.id === '__custom');
+  const cur = c ? (isDark() ? c.d : c.l) : ['#f4f6f8', '#ffffff', '#1d2a33', '#3f7d7a'];
+  return '<div class="grid2">' +
+    '<div class="field"><label class="label" for="cbBg">الخلفية</label><input type="color" id="cbBg" value="' + cur[0] + '"></div>' +
+    '<div class="field"><label class="label" for="cbCard">الكروت</label><input type="color" id="cbCard" value="' + cur[1] + '"></div>' +
+    '<div class="field"><label class="label" for="cbText">النص</label><input type="color" id="cbText" value="' + cur[2] + '"></div>' +
+    '<div class="field"><label class="label" for="cbAcc">اللون المميز</label><input type="color" id="cbAcc" value="' + cur[3] + '"></div>' +
+    '</div>' +
+    '<div id="cbPrev" style="margin-top:8px;border-radius:12px;padding:12px;border:1px solid ' + cur[2] + '33;background:' + cur[0] + ';color:' + cur[2] + '">' +
+    '<div style="font-weight:700;margin-bottom:6px">معاينة</div>' +
+    '<div style="background:' + cur[1] + ';border-radius:10px;padding:10px;border:1px solid ' + cur[2] + '22">كارت بشكل الكروت، والنص هنا.</div>' +
+    '<div style="margin-top:8px;display:inline-block;background:' + cur[3] + ';color:' + readableOn(cur[3]) + ';border-radius:8px;padding:6px 12px">زر بلونك</div></div>' +
+    '<div id="cbCheck" style="margin-top:6px"></div>' +
+    '<div class="field" style="margin-top:8px"><label class="label" for="cbName">اسم البالِت</label>' +
+    '<input class="input" id="cbName" maxlength="24" value="' + esc(c ? c.name : 'بالِتي') + '"></div>' +
+    '<button class="btn btn-block" data-act="custom-save">احفظ البالِت ده</button>';
+}
+function customCheck(){
+  const box = $('#cbCheck');
+  if (!box) return;
+  const bg = ($('#cbBg') || {}).value || '#ffffff';
+  const card = ($('#cbCard') || {}).value || '#ffffff';
+  const text = ($('#cbText') || {}).value || '#000000';
+  const acc = ($('#cbAcc') || {}).value || '#3f7d7a';
+  const r1 = contrast(text, bg), r2 = contrast(text, card), r3 = contrast(acc, bg);
+  const bad = [];
+  if (r1 < 4.5) bad.push('النص على الخلفية صعب تقراه (' + r1.toFixed(1) + ':1)');
+  if (r2 < 4.5) bad.push('النص على الكروت صعب تقراه (' + r2.toFixed(1) + ':1)');
+  if (r3 < 3) bad.push('اللون المميز قريب أوي من الخلفية (' + r3.toFixed(1) + ':1)');
+  box.innerHTML = bad.length
+    ? '<div class="warnline">⚠️ ' + esc(bad.join(' · ')) + '</div>'
+    : '<div class="hintline">✓ التباين كويس (' + r1.toFixed(1) + ':1 للنص، ' + r3.toFixed(1) + ':1 للزر).</div>';
+}
+function updateCustomPreview(){
+  const bg = ($('#cbBg') || {}).value, card = ($('#cbCard') || {}).value, text = ($('#cbText') || {}).value, acc = ($('#cbAcc') || {}).value;
+  const prev = $('#cbPrev');
+  if (prev && bg && card && text && acc) {
+    prev.style.background = bg; prev.style.color = text; prev.style.borderColor = text + '33';
+    prev.children[1].style.background = card;
+    prev.children[1].style.borderColor = text + '22';
+    const btn = prev.children[2];
+    btn.style.background = acc; btn.style.color = readableOn(acc);
+  }
+  customCheck();
+}
+
+/* ============================================================
+   الإعدادات
+   ============================================================ */
+let SET = { wipeStep: 0, restoreStep: 0, newPhrase: '', err: '', bkIn: '', bkPw: '', bkPh: '' };
+
+function settingsHTML(){
+  let h = '<div class="card"><div class="row between"><div class="h2">الإعدادات</div>' +
+    '<button class="btn btn-sm" data-act="back">رجوع</button></div></div>';
+
+  h += '<details class="block" open style="margin-top:10px"><summary>المظهر والألوان</summary><div class="body">' +
+    '<div class="field"><span class="label">الوضع</span>' + modeSeg() + '</div>' +
+    '<div class="field" style="margin-top:10px"><span class="label">البالِت (كل واحد ليه نسخة فاتحة وغامقة)</span>' +
+    '<div class="swatches" style="margin-top:6px">' + paletteSwatches() + '</div></div>' +
+    '<div class="field" style="margin-top:12px"><span class="label">اللون المميز</span>' + accentRow() + '</div>' +
+    '<div class="divider"></div>' +
+    '<div class="field"><span class="label">الخط</span><div class="chips">' + FONTS.map(f =>
+      '<button class="chip' + (TH.font === f.id ? ' sel' : '') + '" data-act="font" data-id="' + f.id + '">' + esc(f.name) + '</button>').join('') + '</div></div>' +
+    '<div class="field"><span class="label">حجم الخط</span>' + segRow('size', ['صغير', 'عادي', 'كبير', 'أكبر'], TH.size) + '</div>' +
+    '<div class="field"><span class="label">الاستدارة</span>' + segRow('radius', ['حاد', 'عادي', 'مدوّر', 'دائري'], TH.radius) + '</div>' +
+    '<div class="field"><span class="label">التكديس</span>' + segRow('density', ['مضغوط', 'مريح'], TH.density === 'compact' ? 0 : 1) + '</div>' +
+    '<div class="divider"></div>' +
+    '<div class="h2" style="margin-bottom:6px">بالِت على ذوقك</div>' + customBuilder() +
+    '</div></details>';
+
+  h += '<details class="block" style="margin-top:10px"><summary>الأمان</summary><div class="body">' +
+    '<p class="small muted">التطبيق بيقفل لوحده بعد 5 دقايق في الخلفية. المفتاح بيفضل في الذاكرة بس وانت فاتح.</p>' +
+    '<button class="btn btn-block" data-act="lock" style="margin-top:8px">اقفل دلوقتي</button>' +
+    '<div class="divider"></div><div class="h2">تغيير كلمة السر</div>' +
+    '<div class="field" style="margin-top:8px"><label class="label" for="cpOld">كلمة السر الحالية</label><input class="input" id="cpOld" type="password" autocomplete="current-password"></div>' +
+    '<div class="field"><label class="label" for="cpNew">الجديدة</label><input class="input" id="cpNew" type="password" autocomplete="new-password"></div>' +
+    '<div class="field"><label class="label" for="cpNew2">تأكيدها</label><input class="input" id="cpNew2" type="password" autocomplete="new-password"></div>' +
+    '<button class="btn btn-block" data-act="set-pw">غيّر كلمة السر</button>' +
+    '<div class="divider"></div><div class="h2">عبارة استرجاع جديدة</div>' +
+    '<p class="hintline">بتحتاج كلمة السر الحالية. العبارة القديمة بتتوقف.</p>' +
+    '<div class="field" style="margin-top:8px"><label class="label" for="npPw">كلمة السر الحالية</label><input class="input" id="npPw" type="password" autocomplete="current-password"></div>' +
+    '<button class="btn btn-block" data-act="set-phrase">اعمل عبارة جديدة</button>' +
+    (SET.newPhrase ? '<div class="phrase">' + SET.newPhrase.split(' ').map(w => '<span>' + esc(w) + '</span>').join('') + '</div>' +
+      '<div class="warnline">اكتبها دلوقتي. مش هتظهر تاني.</div>' : '') +
+    '<div class="divider"></div><div class="h2">تصفير التطبيق</div>' +
+    '<p class="hintline">بيمسح كل حاجة على الجهاز: البيانات، العبارة، والألوان.</p>' +
+    (SET.wipeStep === 1
+      ? '<div class="warnline">متأكد؟ مفيش رجوع.</div><div class="row" style="margin-top:8px">' +
+        '<button class="btn btn-danger grow" data-act="wipe-yes">أيوه امسح</button><button class="btn btn-ghost grow" data-act="wipe-no">لأ</button></div>'
+      : '<button class="btn btn-danger btn-block" style="margin-top:8px" data-act="wipe">امسح كل حاجة</button>') +
+    '</div></details>';
+
+  h += '<details class="block" style="margin-top:10px"><summary>النسخ الاحتياطي</summary><div class="body">' +
+    '<p class="small muted">النسخة دي مشفّرة بنفس كلمة السر. انسخها واحفظها في مكان آمن.</p>' +
+    '<textarea class="textarea" id="bkOut" readonly style="min-height:110px;font-size:.72rem;direction:ltr;text-align:left">' + esc(lsGet(VAULT_KEY, '')) + '</textarea>' +
+    '<button class="btn btn-block" style="margin-top:8px" data-act="bk-copy">انسخ النسخة</button>' +
+    '<div class="divider"></div><div class="h2">استرجاع نسخة</div>' +
+    '<p class="hintline">بيستبدل كل اللي على الجهاز دلوقتي. محتاج كلمة سر النسخة أو عبارتها.</p>' +
+    '<textarea class="textarea" id="bkIn" placeholder="الصق النسخة هنا" style="margin-top:6px;min-height:90px;font-size:.72rem;direction:ltr;text-align:left">' + esc(SET.bkIn || '') + '</textarea>' +
+    '<div class="field" style="margin-top:6px"><label class="label" for="bkPw">كلمة سر النسخة</label><input class="input" id="bkPw" type="password" value="' + esc(SET.bkPw || '') + '"></div>' +
+    '<div class="field"><label class="label" for="bkPh">أو عبارة استرجاعها</label><input class="input" id="bkPh" type="text" autocomplete="off" value="' + esc(SET.bkPh || '') + '"></div>' +
+    (SET.restoreStep === 1
+      ? '<div class="warnline">هيستبدل بياناتك الحالية. متأكد؟</div><div class="row" style="margin-top:8px">' +
+        '<button class="btn btn-danger grow" data-act="bk-restore-yes">أيوه استرجع</button><button class="btn btn-ghost grow" data-act="bk-restore-no">لأ</button></div>'
+      : '<button class="btn btn-block" data-act="bk-restore">استرجع</button>') +
+    '</div></details>';
+
+  h += '<details class="block" style="margin-top:10px"><summary>عن التطبيق</summary><div class="body">' +
+    '<p class="small">ملف واحد شغال أوفلاين، مفيش أي اتصال بالنت ولا أي ملف بره. كل بياناتك مشفّرة AES-GCM بمفتاح 256-bit على جهازك.</p>' +
+    '<p class="small muted" style="margin-top:6px">النسخة: 1.0 · نوع التشفير: AES-GCM · اشتقاق المفتاح: PBKDF2-SHA256 · ' + PBKDF2_ITER.toLocaleString('en-US') + ' دورة.</p>' +
+    '</div></details>';
+  return h;
+}
+
+/* ============================================================
+   التنقل والعرض
+   ============================================================ */
+
+/* ---------- أيقونات SVG (مش إيموجي، عشان تطلع زي ما هي على كل الأجهزة) ---------- */
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.7L16.5 9"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9 2.5h6"/>',
+  book: '<path d="M4 4.5A2 2 0 0 1 6 2.5h5.2v18H6a2 2 0 0 1-2-2z"/><path d="M20 4.5a2 2 0 0 0-2-2h-5.2v18H18a2 2 0 0 0 2-2z"/>',
+  refresh: '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 4.5v4h-4"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/>',
+  note: '<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/>',
+  key: '<circle cx="8" cy="8" r="4.5"/><path d="m11.4 11.4 8 8M16.6 16.6l2.2-2.2M14.2 14.2l2.2-2.2"/>',
+  lock: '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.9-1.9-.9-2.9c0-1.1.9-2 2-2H18a3 3 0 0 0 3-3c0-4.4-4-8.1-9-8.1z"/><circle cx="7.6" cy="11.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="10" cy="7.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.4" cy="7" r="1.1" fill="currentColor" stroke="none"/>',
+  warn: '<path d="M12 3.5 21 19.5H3z"/><path d="M12 9.5v4.6M12 17.2v.01"/>'
+};
+function ico(name, size){
+  const p = ICONS[name] || '';
+  const s = size || 22;
+  return '<svg class="ico" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + '</svg>';
+}
+
+const NAV = [
+  { id: 'home', n: 'الرئيسية', ic: 'home' },
+  { id: 'tasks', n: 'مهام', ic: 'check' },
+  { id: 'goals', n: 'أهداف', ic: 'target' },
+  { id: 'schedule', n: 'الجدول', ic: 'cal' },
+  { id: 'pomodoro', n: 'تركيز', ic: 'timer' },
+  { id: 'log', n: 'السجل', ic: 'book' },
+  { id: 'mistakes', n: 'الأخطاء', ic: 'refresh' },
+  { id: 'progress', n: 'التقدم', ic: 'chart' },
+  { id: 'space', n: 'مساحتي', ic: 'note' }
+];
+function buildNav(){
+  $('#nav').innerHTML = NAV.map(t =>
+    '<button role="tab" data-act="tab" data-id="' + t.id + '" aria-selected="false"><span class="ic">' + ico(t.ic) + '</span><span>' + t.n + '</span></button>').join('');
+}
+function highlightNav(){
+  $$('#nav button').forEach(b => {
+    const on = SCREEN === null && b.getAttribute('data-id') === TAB;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    if (on) { try { b.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+  });
+}
+function render(){
+  if (!D) return;
+  const app = $('#app');
+  if (app.hidden) return;
+  const v = VIEWS[TAB] || VIEWS.home;
+  $('#topTitle').textContent = SCREEN === 'settings' ? 'الإعدادات' : v.title;
+  $('#topSub').textContent = SCREEN === 'settings' ? '' : CONFIG.GRADE;
+  const box = $('#views');
+  if (SCREEN === 'settings') box.innerHTML = '<div class="stack">' + settingsHTML() + '</div>';
+  else box.innerHTML = '<div class="stack">' + v.render() + '</div>';
+  if (SCREEN === 'settings') { customCheck(); }
+  highlightNav();
+}
+function goTab(id){
+  TAB = id; SCREEN = null;
+  render();
+  window.scrollTo(0, 0);
+  const el = $('#views'); if (el) el.focus({ preventScroll: true });
+}
+function enterApp(){
+  $('#gate').hidden = true;
+  $('#app').hidden = false;
+  if (!TH.onboarded) { TH.onboarded = true; saveTheme(); }
+  goTab('home');
+  if (POMO.running) startPomoTicker();
+}
+
+/* ============================================================
+   الأفعال
+   ============================================================ */
+const TAPS = {};
+function twoTap(key, fn, msg){
+  const now = Date.now();
+  if (TAPS[key] && now - TAPS[key] < 4000) { delete TAPS[key]; fn(); }
+  else { TAPS[key] = now; toast(msg || 'دوس تاني عشان تتأكد'); }
+}
+function byId(arr, id){ return arr.find(x => x.id === id); }
+
+Object.assign(ACTIONS, {
+  tab: b => goTab(b.getAttribute('data-id')),
+  settings: () => { SCREEN = 'settings'; render(); window.scrollTo(0, 0); },
+  back: () => { SCREEN = null; render(); },
+  lock: () => lockNow(),
+
+  /* الرئيسية */
+  'welcome-off': () => { D.welcomeOff = true; save(); render(); },
+  'quick-pomo': () => { if (POMO.running) return goTab('pomodoro'); POMO.phase = 'focus'; POMO.left = Math.max(1, num(D.pomo.focus, 25)) * 60; goTab('pomodoro'); ACTIONS['pomo-toggle'](); },
+  'go-goals': () => goTab('goals'),
+  'go-tasks': () => goTab('tasks'),
+  'go-schedule': () => goTab('schedule'),
+  'exam-add': () => {
+    const t = ($('#exTitle') || {}).value || '', d = ($('#exDate') || {}).value || '';
+    if (!t.trim()) return toast('اكتب اسم الامتحان');
+    if (!isDate(d)) return toast('اختار تاريخ صحيح');
+    D.exams.push({ id: uid(), title: t.trim(), date: d });
+    save(); render(); toast('اتضاف الامتحان');
+  },
+  'exam-del': b => twoTap('ex' + b.dataset.id, () => { D.exams = D.exams.filter(x => x.id !== b.dataset.id); save(); render(); }),
+
+  /* المهام */
+  'task-add': () => {
+    const el = $('#taskNew'), t = (el && el.value || '').trim();
+    if (!t) return toast('اكتب المهمة الأول');
+    D.tasks.push({ id: uid(), date: localDate(), title: t, done: false, at: Date.now() });
+    save(); render(); const n = $('#taskNew'); if (n) n.focus();
+  },
+  'task-toggle': b => {
+    const t = byId(D.tasks, b.dataset.id); if (!t) return;
+    t.done = !t.done; t.doneAt = t.done ? Date.now() : 0; save(); render();
+  },
+  'task-del': b => twoTap('t' + b.dataset.id, () => { D.tasks = D.tasks.filter(x => x.id !== b.dataset.id); save(); render(); }),
+  'task-move': b => { const t = byId(D.tasks, b.dataset.id); if (!t) return; t.date = localDate(); save(); render(); },
+  'task-move-all': () => {
+    const today = localDate(); let n = 0;
+    D.tasks.forEach(t => { if (!t.done && t.date < today) { t.date = today; n++; } });
+    save(); render(); toast(n ? ('نقلت ' + n + ' مهمة') : 'مفيش حاجة متأخرة');
+  },
+
+  /* الأهداف */
+  'goal-add': b => {
+    const type = b.dataset.type, key = b.dataset.key;
+    const el = $('#goalNew-' + type), t = (el && el.value || '').trim();
+    if (!t) return toast('اكتب الهدف');
+    ensureGoals(type, key).push({ id: uid(), title: t, done: false });
+    save(); render();
+  },
+  'goal-toggle': b => {
+    const list = ensureGoals(b.dataset.type, b.dataset.key), g = byId(list, b.dataset.id);
+    if (!g) return; g.done = !g.done; save(); render();
+  },
+  'goal-del': b => twoTap('g' + b.dataset.id, () => {
+    const list = ensureGoals(b.dataset.type, b.dataset.key);
+    const i = list.findIndex(x => x.id === b.dataset.id);
+    if (i >= 0) list.splice(i, 1);
+    save(); render();
+  }),
+  carry: b => {
+    const type = b.dataset.type;
+    const cur = type === 'weekly' ? weekStart(localDate()) : monthKey(localDate());
+    const nxt = type === 'weekly' ? addDays(cur, 7) : nextMonthKey(cur);
+    const src = goalsOf(type, cur).filter(g => !g.done);
+    const dst = ensureGoals(type, nxt);
+    const have = new Set(dst.map(g => String(g.title).trim()));
+    let n = 0;
+    src.forEach(g => {
+      const t = String(g.title).trim();
+      if (!have.has(t)) { dst.push({ id: uid(), title: g.title, done: false }); have.add(t); n++; }
+    });
+    save(); render();
+    toast(n ? ('رحّلت ' + n + ' هدف للفترة الجاية') : 'مفيش أهداف محتاجة ترحيل');
+  },
+  'review-save': b => {
+    const type = b.dataset.type, key = b.dataset.key;
+    const a = ($('#rvAch') || {}).value || '', bl = ($('#rvBlk') || {}).value || '', nx = ($('#rvNxt') || {}).value || '';
+    if (!a.trim() && !bl.trim() && !nx.trim()) return toast('اكتب حاجة في المراجعة الأول');
+    const list = goalsOf(type, key);
+    D.reviews.push({ id: uid(), type, period: key, achieved: a.trim(), blocked: bl.trim(), next: nx.trim(),
+      done: list.filter(g => g.done).length, total: list.length, at: Date.now() });
+    save(); render(); toast('اتحفظت المراجعة');
+  },
+  'review-del': b => twoTap('r' + b.dataset.id, () => { D.reviews = D.reviews.filter(r => r.id !== b.dataset.id); save(); render(); }),
+
+  /* الجدول */
+  'sched-day': b => { SCH.day = b.dataset.id; SCH.edit = -1; render(); },
+  'sched-edit': b => { SCH.edit = num(b.dataset.id, -1); render(); window.scrollTo(0, document.body.scrollHeight); },
+  'sched-cancel': () => { SCH.edit = -1; render(); },
+  'sched-del': b => twoTap('sb' + SCH.day + b.dataset.id, () => {
+    const s = getSchedule(), list = s[SCH.day] || [];
+    const sorted = list.slice().sort((x, y) => hmToMin(x.f) - hmToMin(y.f));
+    const target = sorted[num(b.dataset.id, 0)];
+    s[SCH.day] = list.filter(x => x !== target);
+    SCH.edit = -1; save(); render();
+  }),
+  'sched-save': () => {
+    const f = ($('#bf') || {}).value || '', t = ($('#bt') || {}).value || '', n = (($('#bn') || {}).value || '').trim();
+    if (!f || !t) return toast('حدد وقت البداية والنهاية');
+    if (hmToMin(t) <= hmToMin(f)) return toast('وقت النهاية لازم يكون بعد البداية');
+    if (!n) return toast('اكتب اسم البلوك');
+    const s = getSchedule();
+    if (!Array.isArray(s[SCH.day])) s[SCH.day] = [];
+    const sorted = s[SCH.day].slice().sort((x, y) => hmToMin(x.f) - hmToMin(y.f));
+    if (SCH.edit >= 0 && sorted[SCH.edit]) {
+      sorted[SCH.edit].f = f; sorted[SCH.edit].t = t; sorted[SCH.edit].n = n;
+      s[SCH.day] = sorted;
+    } else {
+      s[SCH.day] = s[SCH.day].concat([{ f, t, n }]);
+    }
+    s[SCH.day].sort((x, y) => hmToMin(x.f) - hmToMin(y.f));
+    SCH.edit = -1; save(); render(); toast('اتحفظ');
+  },
+  'sched-reset': () => { SCH.resetStep = 1; render(); },
+  'sched-reset-no': () => { SCH.resetStep = 0; render(); },
+  'sched-reset-yes': () => { D.schedule = scheduleFromDefault(); SCH.resetStep = 0; SCH.edit = -1; save(); render(); toast('رجع للافتراضي'); },
+
+  /* التركيز */
+  'pomo-toggle': () => {
+    if (POMO.running) {
+      POMO.left = pomoRemaining(); POMO.running = false; clearInterval(POMO.tick);
+      if (TAB === 'pomodoro') render(); return;
+    }
+    const left = POMO.left > 0 ? POMO.left : pomoTotal();
+    POMO.endAt = Date.now() + left * 1000;
+    POMO.running = true; startPomoTicker();
+    if (TAB === 'pomodoro') render();
+  },
+  'pomo-reset': () => {
+    POMO.running = false; clearInterval(POMO.tick);
+    POMO.phase = 'focus'; POMO.left = Math.max(1, num(D.pomo.focus, 25)) * 60;
+    render();
+  },
+  'pomo-save': () => {
+    D.pomo.focus = clamp(num(($('#pFocus') || {}).value, 25), 1, 120);
+    D.pomo.break = clamp(num(($('#pBreak') || {}).value, 5), 1, 60);
+    D.pomo.sound = !!($('#pSound') || {}).checked;
+    POMO.subject = (($('#pSubj') || {}).value || '').trim();
+    if (!POMO.running) POMO.left = (POMO.phase === 'focus' ? D.pomo.focus : D.pomo.break) * 60;
+    save(); render(); toast('اتحفظت الإعدادات');
+  },
+
+  /* السجل */
+  'log-save': () => {
+    const subj = (($('#lgSubj') || {}).value || '').trim();
+    const min = num(($('#lgMin') || {}).value, 0);
+    const learned = (($('#lgLearn') || {}).value || '').trim();
+    const wrong = (($('#lgWrong') || {}).value || '').trim();
+    const answer = (($('#lgAns') || {}).value || '').trim();
+    if (!min || min < 1) return toast('اكتب عدد الدقايق');
+    D.studyLog.push({ id: uid(), date: localDate(), subject: subj, minutes: min, learned, wrong, answer, at: Date.now() });
+    if (wrong) D.mistakes.push(newCard(subj || 'عام', wrong, answer, localDate()));
+    save(); render();
+    toast(wrong ? 'اتسجل، والغلطة بقت كارت في دفتر الأخطاء' : 'اتسجل');
+  },
+  'log-del': b => twoTap('l' + b.dataset.id, () => { D.studyLog = D.studyLog.filter(x => x.id !== b.dataset.id); save(); render(); }),
+
+  /* الأخطاء */
+  'rev-start': () => {
+    CARDREV.queue = dueCards(D.mistakes, localDate());
+    CARDREV.idx = 0; CARDREV.shown = false;
+    render();
+  },
+  'rev-show': () => { CARDREV.shown = true; render(); },
+  'rev-got': () => answerRev(true),
+  'rev-not': () => answerRev(false),
+  'mk-add': () => {
+    const s = (($('#mkSubj') || {}).value || '').trim();
+    const q = (($('#mkQ') || {}).value || '').trim();
+    const a = (($('#mkA') || {}).value || '').trim();
+    if (!q) return toast('اكتب السؤال أو الغلطة');
+    D.mistakes.push(newCard(s || 'عام', q, a, localDate()));
+    save(); render(); toast('اتضاف الكارت');
+  },
+  'mk-del': b => twoTap('m' + b.dataset.id, () => { D.mistakes = D.mistakes.filter(x => x.id !== b.dataset.id); save(); render(); }),
+
+  /* التقدم */
+  'habit-add': () => {
+    const el = $('#habNew'), n = (el && el.value || '').trim();
+    if (!n) return toast('اكتب اسم العادة');
+    D.habits.push({ id: uid(), name: n, days: [] });
+    save(); render();
+  },
+  'habit-toggle': b => {
+    const h = byId(D.habits, b.dataset.id); if (!h) return;
+    if (!Array.isArray(h.days)) h.days = [];
+    const today = localDate(), i = h.days.indexOf(today);
+    if (i >= 0) h.days.splice(i, 1); else h.days.push(today);
+    save(); render();
+  },
+  'habit-del': b => twoTap('h' + b.dataset.id, () => { D.habits = D.habits.filter(x => x.id !== b.dataset.id); save(); render(); }),
+
+  /* مساحتي */
+  'note-new': () => {
+    D.notes.push({ id: uid(), title: 'ملاحظة جديدة', body: '', updated: Date.now() });
+    save(); render();
+  },
+  'note-del': b => twoTap('n' + b.dataset.id, () => { D.notes = D.notes.filter(x => x.id !== b.dataset.id); save(); render(); }),
+
+  /* الثيم */
+  pal: b => { TH.palette = b.dataset.id; saveTheme(); applyTheme(); render(); },
+  mode: b => { TH.mode = b.dataset.id; saveTheme(); applyTheme(); render(); },
+  accent: b => { TH.accent = b.dataset.id || ''; saveTheme(); applyTheme(); render(); },
+  font: b => { TH.font = b.dataset.id; saveTheme(); applyTheme(); render(); },
+  size: b => { TH.size = num(b.dataset.id, 1); saveTheme(); applyTheme(); render(); },
+  radius: b => { TH.radius = num(b.dataset.id, 1); saveTheme(); applyTheme(); render(); },
+  density: b => { TH.density = num(b.dataset.id, 1) === 0 ? 'compact' : 'cozy'; saveTheme(); applyTheme(); render(); },
+  'custom-save': () => {
+    const bg = ($('#cbBg') || {}).value, card = ($('#cbCard') || {}).value, text = ($('#cbText') || {}).value, acc = ($('#cbAcc') || {}).value;
+    const name = (($('#cbName') || {}).value || 'بالِتي').trim().slice(0, 24) || 'بالِتي';
+    if (!bg || !card || !text || !acc) return toast('اختار الأربع ألوان');
+    const picked = [bg, card, text, acc];
+    const pal = { id: '__custom', name: name, l: isDark() ? deriveLight(picked) : picked, d: isDark() ? picked : deriveDark(picked) };
+    TH.customs = TH.customs.filter(p => p.id !== '__custom').concat([pal]);
+    TH.palette = '__custom'; TH.accent = '';
+    saveTheme(); applyTheme(); render();
+    toast('اتحفظ البالِت');
+  },
+
+  /* الأمان */
+  'set-pw': async () => {
+    const oldP = (($('#cpOld') || {}).value || ''), n1 = (($('#cpNew') || {}).value || ''), n2 = (($('#cpNew2') || {}).value || '');
+    if (n1.length < 6) return toast('كلمة السر الجديدة 6 حروف على الأقل');
+    if (n1 !== n2) return toast('التأكيد مش مطابق');
+    try {
+      await verifyPassword(oldP);
+      await setPassword(n1);
+      toast('اتغيرت كلمة السر ✓');
+      render();
+    } catch (e) { toast('كلمة السر الحالية غلط'); }
+  },
+  'set-phrase': async () => {
+    const pw = (($('#npPw') || {}).value || '');
+    try {
+      await verifyPassword(pw);
+      SET.newPhrase = await setNewPhrase();
+      render(); toast('عبارة جديدة جاهزة — اكتبها دلوقتي');
+    } catch (e) { toast('كلمة السر غلط'); }
+  },
+  wipe: () => { SET.wipeStep = 1; render(); },
+  'wipe-no': () => { SET.wipeStep = 0; render(); },
+  'wipe-yes': () => wipeAll(),
+  'bk-copy': async () => {
+    const t = lsGet(VAULT_KEY, '');
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch (e) { ok = false; }
+    if (!ok) {
+      const ta = $('#bkOut');
+      if (ta) { ta.focus(); ta.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+    }
+    toast(ok ? 'اتنسخت ✓' : 'حدد النص وانسخه بإيدك');
+  },
+  'bk-restore': () => { SET.restoreStep = 1; render(); },
+  'bk-restore-no': () => { SET.restoreStep = 0; render(); },
+  'bk-restore-yes': async () => {
+    const raw = (($('#bkIn') || {}).value || '').trim();
+    const pw = (($('#bkPw') || {}).value || '');
+    const ph = (($('#bkPh') || {}).value || '');
+    SET.bkIn = raw; SET.bkPw = pw; SET.bkPh = ph;
+    if (!raw) return toast('الصق النسخة الأول');
+    try {
+      const v = JSON.parse(raw);
+      if (!v || !v.saltPw || !v.wrapPw || !v.data) throw new Error('bad');
+      let dek;
+      if (pw) dek = await openSeal(await deriveKey(pw, v.saltPw, v.iter || PBKDF2_ITER), v.wrapPw);
+      else if (ph) dek = await openSeal(await deriveKey(normPhrase(ph), v.saltPh, v.iter || PBKDF2_ITER), v.wrapPh);
+      else return toast('اكتب كلمة السر أو العبارة');
+      const data = await openJSON(await aesKey(dek), v.data);
+      D = migrate(data); DEK = dek; VM = v;
+      if (!writeVault(v)) throw new Error('storage');
+      SET.restoreStep = 0; SET.bkIn = ''; SET.bkPw = ''; SET.bkPh = '';
+      SCREEN = null; TAB = 'home';
+      render(); toast('اتسترجع ✓');
+    } catch (e) {
+      const m = e && e.message === 'bad' ? 'النص ده مش نسخة احتياطية' : 'كلمة السر أو العبارة غلط';
+      SET.restoreStep = 0; render(); toast(m);
+    }
+  },
+
+  /* البوابة */
+  'gate-start': () => { G.step = 'setpw'; G.err = ''; renderGate(); },
+  'gate-create': async () => {
+    const p1 = (($('#pw1') || {}).value || ''), p2 = (($('#pw2') || {}).value || ''), hint = (($('#pwh') || {}).value || '');
+    G.pw = p1; G.pw2 = p2; G.hint = hint;
+    if (p1.length < 6) { G.err = 'كلمة السر 6 حروف على الأقل'; renderGate(); return; }
+    if (p1 !== p2) { G.err = 'التأكيد مش مطابق'; renderGate(); return; }
+    G.err = ''; G.busy = true; renderGate();
+    try {
+      G.phrase = await createVault(p1, hint);
+      G.typed = ''; G.busy = false; G.step = 'phrase'; renderGate();
+    } catch (e) {
+      G.busy = false; G.err = 'مش قادر أعمل الخزنة: ' + (e && e.message ? e.message : ''); renderGate();
+    }
+  },
+  'gate-phrase-ok': () => { G.step = 'theme'; renderGate(); },
+  'gate-theme-ok': () => { TH.onboarded = true; saveTheme(); clearFails(); enterApp(); },
+  'gate-unlock': async () => {
+    const pw = (($('#pwUnlock') || {}).value || '');
+    if (remainingLock(getAttempts()) > 0) return;
+    G.busy = true; G.err = ''; renderGate();
+    try {
+      await unlockVault(pw);
+      clearFails(); G.busy = false; G.pw = ''; enterApp();
+    } catch (e) {
+      const a = noteFail();
+      G.busy = false;
+      G.err = e && e.message === 'NO_VAULT' ? 'مفيش بيانات على الجهاز' : 'كلمة السر غلط';
+      renderGate();
+      if (remainingLock(a) > 0) startLockTick();
+    }
+  },
+  'gate-recover': () => { G.step = 'recover'; G.err = ''; renderGate(); },
+  'gate-back-lock': () => { G.step = 'lock'; G.err = ''; renderGate(); },
+  'gate-recover-go': async () => {
+    const ph = (($('#recPhrase') || {}).value || ''), p1 = (($('#recPw') || {}).value || ''), p2 = (($('#recPw2') || {}).value || '');
+    G.recPhrase = ph; G.recPw = p1; G.recPw2 = p2;
+    if (!ph.trim()) { G.err = 'اكتب عبارة الاسترجاع'; renderGate(); return; }
+    if (p1.length < 6) { G.err = 'كلمة السر الجديدة 6 حروف على الأقل'; renderGate(); return; }
+    if (p1 !== p2) { G.err = 'التأكيد مش مطابق'; renderGate(); return; }
+    G.busy = true; G.err = ''; renderGate();
+    try {
+      await unlockVaultWithPhrase(ph);
+      await setPassword(p1);
+      G.phrase = await setNewPhrase();
+      G.typed = ''; G.busy = false; G.step = 'newphrase'; clearFails(); renderGate();
+    } catch (e) {
+      G.busy = false;
+      G.err = e && e.message === 'WRONG_PHRASE' ? 'العبارة مش مطابقة' : ('مشكلة: ' + (e && e.message ? e.message : ''));
+      renderGate();
+    }
+  },
+  'gate-newphrase-ok': () => { enterApp(); },
+  'gate-reset': () => { G.resetStep = 1; renderGate(); },
+  'gate-reset-no': () => { G.resetStep = 0; renderGate(); },
+  'gate-reset-yes': () => wipeAll()
+});
+
+function answerRev(got){
+  const c = CARDREV.queue[CARDREV.idx];
+  if (!c) return;
+  const i = D.mistakes.findIndex(x => x.id === c.id);
+  if (i >= 0) D.mistakes[i] = answerCard(D.mistakes[i], got, localDate());
+  CARDREV.idx++; CARDREV.shown = false;
+  save();
+  if (CARDREV.idx >= CARDREV.queue.length) {
+    CARDREV.queue = []; CARDREV.idx = 0;
+    render(); toast('خلصت المراجعة ✓');
+  } else render();
+}
+
+/* ============================================================
+   الأحداث والتشغيل
+   ============================================================ */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-act]');
+  if (!b || b.disabled) return;
+  const act = b.getAttribute('data-act');
+  if (!ACTIONS[act]) return;
+  ev.preventDefault();
+  try { ACTIONS[act](b); } catch (e) { toast('حصلت مشكلة: ' + (e && e.message ? e.message : '')); }
+});
+
+document.addEventListener('input', ev => {
+  const el = ev.target;
+  if (el.id === 'pw1' || el.id === 'pw2' || el.id === 'pwh') {
+    G.pw = ($('#pw1') || {}).value || ''; G.pw2 = ($('#pw2') || {}).value || ''; G.hint = ($('#pwh') || {}).value || '';
+    const w = $('#pwWarn'); if (w) w.innerHTML = pwWarn();
+  }
+  if (el.id === 'phType') {
+    G.typed = el.value;
+    const btn = document.querySelector('[data-act="gate-phrase-ok"]');
+    if (btn) btn.disabled = !phraseOk(G.typed, G.phrase);
+  }
+  if (el.id === 'npType') {
+    G.typed = el.value;
+    const btn = document.querySelector('[data-act="gate-newphrase-ok"]');
+    if (btn) btn.disabled = !phraseOk(G.typed, G.phrase);
+  }
+  if (el.id === 'bkIn') SET.bkIn = el.value;
+  if (el.id === 'bkPw') SET.bkPw = el.value;
+  if (el.id === 'bkPh') SET.bkPh = el.value;
+  if (el.id === 'recPhrase') G.recPhrase = el.value;
+  if (el.id === 'recPw') G.recPw = el.value;
+  if (el.id === 'recPw2') G.recPw2 = el.value;
+  if (el.id === 'pSubj') POMO.subject = el.value;
+  if (el.hasAttribute && el.hasAttribute('data-note-body')) {
+    const n = byId(D.notes, el.getAttribute('data-note-body'));
+    if (n) { n.body = el.value; n.updated = Date.now(); save(); }
+  }
+  if (el.hasAttribute && el.hasAttribute('data-note-title')) {
+    const n = byId(D.notes, el.getAttribute('data-note-title'));
+    if (n) { n.title = el.value; n.updated = Date.now(); save(); }
+  }
+  if (el.id === 'cbBg' || el.id === 'cbCard' || el.id === 'cbText' || el.id === 'cbAcc') updateCustomPreview();
+  if (el.hasAttribute && el.hasAttribute('data-accent-pick')) {
+    TH.accent = el.value; saveTheme(); applyTheme();
+  }
+});
+
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter') return;
+  const el = ev.target;
+  if (el.id === 'taskNew') { ev.preventDefault(); ACTIONS['task-add'](); }
+  else if (el.id === 'pwUnlock') { ev.preventDefault(); ACTIONS['gate-unlock'](); }
+  else if (el.id && el.id.indexOf('goalNew-') === 0) {
+    ev.preventDefault();
+    const type = el.id.replace('goalNew-', '');
+    ACTIONS['goal-add']({ dataset: { type, key: type === 'weekly' ? weekStart(localDate()) : monthKey(localDate()) } });
+  }
+});
+
+$('#btnSettings').addEventListener('click', () => ACTIONS.settings());
+$('#btnLock').addEventListener('click', () => lockNow());
+
+/* القفل التلقائي */
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    hiddenAt = Date.now();
+    saveNow();
+  } else if (hiddenAt && D && Date.now() - hiddenAt >= AUTOLOCK_MS) {
+    hiddenAt = 0;
+    lockNow();
+  }
+});
+
+if (window.matchMedia) {
+  try {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = () => { if (TH.mode === 'auto') { applyTheme(); if (D) render(); } };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  } catch (e) {}
+}
+
+/* أول ما يفتح */
+(function boot(){
+  loadTheme();
+  applyTheme();
+  buildNav();
+  VM = readVault();
+  $('#app').hidden = true;
+  $('#gate').hidden = false;
+  if (!subtle) { G.step = 'nocrypto'; renderGate(); return; }
+  G.step = VM ? 'lock' : 'welcome';
+  renderGate();
+})();
+</script>
+</body>
+</html>
